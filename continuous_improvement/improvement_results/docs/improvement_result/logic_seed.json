@@ -1,0 +1,123 @@
+{
+  "doc_id": "improvement_result",
+  "doc_title": "Improvement Result",
+  "archetype": "ledger",
+  "doc_kind": "ledger",
+  "actions": [
+    "record",
+    "review",
+    "validate",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "draft",
+    "states": [
+      "draft",
+      "validated",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ]
+  },
+  "related_doc_count": 3,
+  "fetch_rule_count": 0,
+  "action_handler_count": 4,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "posting_flow",
+      "supports_reconciliation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "draft",
+      "validated",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "posting_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "posting_date": "posting_date",
+      "validation_date": "schedule_marker"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "result_code",
+      "linked_idea_project_event",
+      "before_metric"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "posting_date",
+      "workflow_state"
+    ],
+    "initial_state": "draft",
+    "lifecycle_states": [
+      "draft",
+      "validated",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ],
+    "action_targets": {
+      "record": null,
+      "review": null,
+      "validate": null,
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "capture improvement ideas, run improvement initiatives, and verify the realized benefit",
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "start_condition": "an operational gap or improvement idea is identified",
+    "ordered_steps": [
+      "Validate and publish the improvement result."
+    ],
+    "primary_actions": [
+      "record",
+      "verify",
+      "publish",
+      "close"
+    ],
+    "primary_transitions": [
+      "improvement_result: draft -> verified -> published -> closed"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ]
+  },
+  "related_docs": [
+    "improvement_idea",
+    "improvement_project",
+    "kaizen_event"
+  ],
+  "borrowed_fields": [
+    "target metric from improvement_project",
+    "expected benefit from improvement_idea"
+  ]
+}

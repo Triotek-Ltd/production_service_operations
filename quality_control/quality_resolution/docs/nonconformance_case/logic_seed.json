@@ -1,0 +1,137 @@
+{
+  "doc_id": "nonconformance_case",
+  "doc_title": "Nonconformance Case",
+  "archetype": "workflow_case",
+  "doc_kind": "workflow_case",
+  "actions": [
+    "create",
+    "contain",
+    "review",
+    "disposition",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "opened",
+    "states": [
+      "opened",
+      "contained",
+      "in_review",
+      "resolved",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 2,
+  "fetch_rule_count": 0,
+  "action_handler_count": 6,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "case_flow",
+      "supports_assignment": true,
+      "supports_escalation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": false
+    },
+    "lifecycle_states": [
+      "opened",
+      "contained",
+      "in_review",
+      "resolved",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "containment_status": "status_flag"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "case_code",
+      "source_inspection",
+      "defect_category"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "initial_state": "opened",
+    "lifecycle_states": [
+      "opened",
+      "contained",
+      "in_review",
+      "resolved",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "contain": null,
+      "review": "in_review",
+      "disposition": null,
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action",
+    "actors": [
+      "inspector",
+      "quality lead",
+      "process owner",
+      "corrective-action owner"
+    ],
+    "start_condition": "material, process output, or service output requires inspection",
+    "ordered_steps": [
+      "Open a nonconformance case if quality fails."
+    ],
+    "primary_actions": [
+      "create",
+      "contain",
+      "review",
+      "disposition",
+      "close"
+    ],
+    "primary_transitions": [
+      "nonconformance_case: opened -> contained -> in_review -> resolved -> closed"
+    ],
+    "downstream_effects": [
+      "feeds process improvement, supplier review, service recovery, and audit evidence"
+    ]
+  },
+  "related_docs": [
+    "inspection_record",
+    "corrective_action"
+  ],
+  "borrowed_fields": [
+    "defect",
+    "severity context from inspection_record"
+  ]
+}

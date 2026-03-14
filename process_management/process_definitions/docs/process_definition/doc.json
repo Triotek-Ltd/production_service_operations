@@ -1,0 +1,27 @@
+{
+  "doc_key": "process_definition",
+  "doc_title": "Process Definition",
+  "doc_kind": "configuration",
+  "status": "draft",
+  "module_id": "process_management",
+  "submodule_id": "process_definitions",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "configuration",
+  "classification": {
+    "archetype": "configuration",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "process_management",
+    "submodule": "process_definitions",
+    "reference_doc_id": "process_definition",
+    "evidence_gaps": [
+      "step-model structure",
+      "version-control rules"
+    ]
+  }
+}

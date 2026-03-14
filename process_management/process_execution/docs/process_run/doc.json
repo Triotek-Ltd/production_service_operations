@@ -1,0 +1,27 @@
+{
+  "doc_key": "process_run",
+  "doc_title": "Process Run",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "process_management",
+  "submodule_id": "process_execution",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "process_management",
+    "submodule": "process_execution",
+    "reference_doc_id": "process_run",
+    "evidence_gaps": [
+      "run-step capture",
+      "traceability model"
+    ]
+  }
+}

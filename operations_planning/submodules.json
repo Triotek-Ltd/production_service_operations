@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "capacity_planning",
+    "schedule_control"
+  ]
+}

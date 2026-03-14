@@ -1,0 +1,27 @@
+{
+  "doc_key": "demand_plan",
+  "doc_title": "Demand Plan",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "operations_planning",
+  "submodule_id": "capacity_planning",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "operations_planning",
+    "submodule": "capacity_planning",
+    "reference_doc_id": "demand_plan",
+    "evidence_gaps": [
+      "forecast-consumption rules",
+      "scenario model"
+    ]
+  }
+}

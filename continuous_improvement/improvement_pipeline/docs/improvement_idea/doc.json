@@ -1,0 +1,27 @@
+{
+  "doc_key": "improvement_idea",
+  "doc_title": "Improvement Idea",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "continuous_improvement",
+  "submodule_id": "improvement_pipeline",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "continuous_improvement",
+    "submodule": "improvement_pipeline",
+    "reference_doc_id": "improvement_idea",
+    "evidence_gaps": [
+      "triage criteria",
+      "benefit-estimation model"
+    ]
+  }
+}

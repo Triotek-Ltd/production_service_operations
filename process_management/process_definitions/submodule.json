@@ -1,0 +1,8 @@
+{
+  "id": "process_definitions",
+  "title": "Process Definitions",
+  "app_id": "production_service_operations",
+  "module_id": "process_management",
+  "type": "submodule",
+  "status": "draft"
+}

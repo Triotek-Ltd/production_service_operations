@@ -1,0 +1,27 @@
+{
+  "doc_key": "bottleneck_issue",
+  "doc_title": "Bottleneck Issue",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "process_management",
+  "submodule_id": "process_execution",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "process_management",
+    "submodule": "process_execution",
+    "reference_doc_id": "bottleneck_issue",
+    "evidence_gaps": [
+      "bottleneck classification",
+      "RCA linkage"
+    ]
+  }
+}

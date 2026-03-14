@@ -1,0 +1,135 @@
+{
+  "doc_id": "improvement_idea",
+  "doc_title": "Improvement Idea",
+  "archetype": "workflow_case",
+  "doc_kind": "workflow_case",
+  "actions": [
+    "create",
+    "review",
+    "approve",
+    "reject",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "submitted",
+    "states": [
+      "submitted",
+      "reviewed",
+      "approved",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 3,
+  "fetch_rule_count": 0,
+  "action_handler_count": 6,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "case_flow",
+      "supports_assignment": true,
+      "supports_escalation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": false
+    },
+    "lifecycle_states": [
+      "submitted",
+      "reviewed",
+      "approved",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "triage_status": "status_flag"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "idea_code",
+      "submitter",
+      "target_area"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "initial_state": "submitted",
+    "lifecycle_states": [
+      "submitted",
+      "reviewed",
+      "approved",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "review": "reviewed",
+      "approve": "approved",
+      "reject": "rejected",
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "capture improvement ideas, run improvement initiatives, and verify the realized benefit",
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "start_condition": "an operational gap or improvement idea is identified",
+    "ordered_steps": [
+      "Capture and review the improvement idea."
+    ],
+    "primary_actions": [
+      "create",
+      "review",
+      "approve",
+      "reject"
+    ],
+    "primary_transitions": [
+      "improvement_idea: draft -> in_review -> approved or rejected"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ]
+  },
+  "related_docs": [
+    "improvement_project",
+    "kaizen_event",
+    "improvement_result"
+  ],
+  "borrowed_fields": [
+    "target area from process/quality/service records where applicable"
+  ]
+}

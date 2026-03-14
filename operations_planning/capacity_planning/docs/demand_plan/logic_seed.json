@@ -1,0 +1,133 @@
+{
+  "doc_id": "demand_plan",
+  "doc_title": "Demand Plan",
+  "archetype": "transaction",
+  "doc_kind": "transaction",
+  "actions": [
+    "create",
+    "review",
+    "approve",
+    "revise",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "draft",
+    "states": [
+      "draft",
+      "approved",
+      "active",
+      "revised",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ]
+  },
+  "related_doc_count": 3,
+  "fetch_rule_count": 0,
+  "action_handler_count": 5,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "transaction_flow",
+      "supports_submission": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "draft",
+      "approved",
+      "active",
+      "revised",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "transaction_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "transaction_date": "transaction_date",
+      "party": "primary_party",
+      "currency": "currency_code",
+      "total_amount": "total_amount"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "demand_code",
+      "period",
+      "forecast_source"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "transaction_date",
+      "party",
+      "total_amount",
+      "workflow_state"
+    ],
+    "initial_state": "draft",
+    "lifecycle_states": [
+      "draft",
+      "approved",
+      "active",
+      "revised",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "review": null,
+      "approve": "approved",
+      "revise": null,
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "translate demand and forecast inputs into executable operational plans and schedules",
+    "actors": [
+      "planner",
+      "operations lead",
+      "scheduler"
+    ],
+    "start_condition": "forecast or demand inputs require operational planning",
+    "ordered_steps": [
+      "Review demand inputs and planning assumptions."
+    ],
+    "primary_actions": [
+      "create",
+      "review",
+      "approve"
+    ],
+    "primary_transitions": [
+      "demand_plan: draft -> approved"
+    ],
+    "downstream_effects": [
+      "feeds process execution, service scheduling, and procurement planning"
+    ]
+  },
+  "related_docs": [
+    "production_plan",
+    "sales_forecast",
+    "forecast_output"
+  ],
+  "borrowed_fields": [
+    "forecast context from sales/platform analytics"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "doc_id": "corrective_action",
+  "doc_title": "Corrective Action",
+  "archetype": "workflow_case",
+  "doc_kind": "workflow_case",
+  "actions": [
+    "create",
+    "assign",
+    "execute",
+    "verify",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "open",
+    "states": [
+      "open",
+      "assigned",
+      "in_progress",
+      "verified",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 3,
+  "fetch_rule_count": 0,
+  "action_handler_count": 6,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "case_flow",
+      "supports_assignment": true,
+      "supports_escalation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": false
+    },
+    "lifecycle_states": [
+      "open",
+      "assigned",
+      "in_progress",
+      "verified",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "due_date": "schedule_marker"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "action_code",
+      "linked_nonconformance",
+      "action_owner"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "initial_state": "open",
+    "lifecycle_states": [
+      "open",
+      "assigned",
+      "in_progress",
+      "verified",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "assign": "in_progress",
+      "execute": null,
+      "verify": null,
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action",
+    "actors": [
+      "inspector",
+      "quality lead",
+      "process owner",
+      "corrective-action owner"
+    ],
+    "start_condition": "material, process output, or service output requires inspection",
+    "ordered_steps": [
+      "Execute corrective action where needed."
+    ],
+    "primary_actions": [
+      "create",
+      "assign",
+      "execute",
+      "verify",
+      "close"
+    ],
+    "primary_transitions": [
+      "corrective_action: opened -> assigned -> in_progress -> verified -> closed"
+    ],
+    "downstream_effects": [
+      "feeds process improvement, supplier review, service recovery, and audit evidence"
+    ]
+  },
+  "related_docs": [
+    "nonconformance_case",
+    "inspection_record",
+    "improvement_project"
+  ],
+  "borrowed_fields": [
+    "issue context from nonconformance_case"
+  ]
+}

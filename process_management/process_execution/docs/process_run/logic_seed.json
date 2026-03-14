@@ -1,0 +1,145 @@
+{
+  "doc_id": "process_run",
+  "doc_title": "Process Run",
+  "archetype": "transaction",
+  "doc_kind": "transaction",
+  "actions": [
+    "create",
+    "start",
+    "pause",
+    "complete",
+    "fail",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "planned",
+    "states": [
+      "planned",
+      "running",
+      "completed",
+      "failed",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 4,
+  "fetch_rule_count": 0,
+  "action_handler_count": 7,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "transaction_flow",
+      "supports_submission": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "planned",
+      "running",
+      "completed",
+      "failed",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "transaction_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "transaction_date": "transaction_date",
+      "party": "primary_party",
+      "currency": "currency_code",
+      "total_amount": "total_amount",
+      "result_status": "status_flag"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "run_code",
+      "linked_process_definition",
+      "execution_start_end"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "transaction_date",
+      "party",
+      "total_amount",
+      "workflow_state"
+    ],
+    "initial_state": "planned",
+    "lifecycle_states": [
+      "planned",
+      "running",
+      "completed",
+      "failed",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "start": null,
+      "pause": null,
+      "complete": null,
+      "fail": null,
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "define repeatable operational processes, run them consistently, and remove execution bottlenecks",
+    "actors": [
+      "process owner",
+      "operator",
+      "improvement lead"
+    ],
+    "start_condition": "a managed operational process is defined or executed",
+    "ordered_steps": [
+      "Execute the process run."
+    ],
+    "primary_actions": [
+      "create",
+      "start",
+      "complete"
+    ],
+    "primary_transitions": [
+      "process_run: draft -> in_progress -> completed"
+    ],
+    "downstream_effects": [
+      "supports quality control, improvement, and operational consistency"
+    ]
+  },
+  "related_docs": [
+    "process_definition",
+    "inspection_record",
+    "bottleneck_issue",
+    "work_instruction"
+  ],
+  "borrowed_fields": [
+    "process steps",
+    "controls from process_definition"
+  ]
+}

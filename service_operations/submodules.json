@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "service_delivery",
+    "service_scheduling"
+  ]
+}

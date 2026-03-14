@@ -1,0 +1,153 @@
+{
+  "doc_id": "inspection_record",
+  "doc_title": "Inspection Record",
+  "archetype": "transaction",
+  "doc_kind": "transaction",
+  "actions": [
+    "create",
+    "perform",
+    "review",
+    "accept",
+    "reject",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "draft",
+    "states": [
+      "draft",
+      "completed",
+      "accepted",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 6,
+  "fetch_rule_count": 0,
+  "action_handler_count": 7,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "transaction_flow",
+      "supports_submission": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "draft",
+      "completed",
+      "accepted",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "transaction_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "transaction_date": "transaction_date",
+      "party": "primary_party",
+      "currency": "currency_code",
+      "total_amount": "total_amount",
+      "inspection_date": "schedule_marker"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "inspection_code",
+      "inspection_date",
+      "inspected_object"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "transaction_date",
+      "party",
+      "total_amount",
+      "workflow_state"
+    ],
+    "initial_state": "draft",
+    "lifecycle_states": [
+      "draft",
+      "completed",
+      "accepted",
+      "rejected",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "perform": null,
+      "review": null,
+      "accept": null,
+      "reject": "rejected",
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action",
+    "actors": [
+      "inspector",
+      "quality lead",
+      "process owner",
+      "corrective-action owner"
+    ],
+    "start_condition": "material, process output, or service output requires inspection",
+    "ordered_steps": [
+      "Perform the inspection.",
+      "Accept or reject the inspected result."
+    ],
+    "primary_actions": [
+      "create",
+      "perform",
+      "review",
+      "accept",
+      "reject",
+      "close"
+    ],
+    "primary_transitions": [
+      "inspection_record: draft -> completed",
+      "inspection_record: completed -> accepted or rejected -> closed"
+    ],
+    "downstream_effects": [
+      "feeds process improvement, supplier review, service recovery, and audit evidence"
+    ]
+  },
+  "related_docs": [
+    "quality_standard",
+    "nonconformance_case",
+    "corrective_action",
+    "goods_receipt",
+    "process_run",
+    "service_order"
+  ],
+  "borrowed_fields": [
+    "tolerance",
+    "criteria from quality_standard"
+  ]
+}

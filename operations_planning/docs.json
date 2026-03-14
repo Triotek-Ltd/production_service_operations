@@ -1,0 +1,8 @@
+{
+  "docs": [
+    "capacity_plan",
+    "demand_plan",
+    "production_plan",
+    "work_schedule"
+  ]
+}

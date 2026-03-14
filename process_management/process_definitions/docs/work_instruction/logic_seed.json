@@ -1,0 +1,129 @@
+{
+  "doc_id": "work_instruction",
+  "doc_title": "Work Instruction",
+  "archetype": "configuration",
+  "doc_kind": "configuration",
+  "actions": [
+    "create",
+    "update",
+    "review",
+    "publish",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "draft",
+    "states": [
+      "draft",
+      "approved",
+      "published",
+      "superseded",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ]
+  },
+  "related_doc_count": 2,
+  "fetch_rule_count": 0,
+  "action_handler_count": 5,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "configuration_control",
+      "case_management": false
+    },
+    "reporting_profile": {
+      "supports_snapshots": false,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": true
+    },
+    "lifecycle_states": [
+      "draft",
+      "approved",
+      "published",
+      "superseded",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "instruction_code",
+      "version",
+      "process_link"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "initial_state": "draft",
+    "lifecycle_states": [
+      "draft",
+      "approved",
+      "published",
+      "superseded",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "update": null,
+      "review": null,
+      "publish": "published",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "define repeatable operational processes, run them consistently, and remove execution bottlenecks",
+    "actors": [
+      "process owner",
+      "operator",
+      "improvement lead"
+    ],
+    "start_condition": "a managed operational process is defined or executed",
+    "ordered_steps": [
+      "Publish or revise the process definition.",
+      "Resolve process issues and update instructions if needed."
+    ],
+    "primary_actions": [
+      "create",
+      "review",
+      "approve",
+      "publish",
+      "resolve",
+      "close",
+      "update"
+    ],
+    "primary_transitions": [
+      "work_instruction: draft -> active"
+    ],
+    "downstream_effects": [
+      "supports quality control, improvement, and operational consistency"
+    ]
+  },
+  "related_docs": [
+    "process_definition",
+    "inspection_record"
+  ],
+  "borrowed_fields": [
+    "process identity from process_definition"
+  ]
+}

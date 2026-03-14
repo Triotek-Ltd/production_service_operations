@@ -1,0 +1,98 @@
+{
+  "display": {
+    "title_template": "{title}",
+    "subtitle_template": "{reference_no}",
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "default_filters": [],
+    "quick_entry": false
+  },
+  "related_docs": [
+    {
+      "doc_id": "improvement_idea",
+      "relation_type": "related",
+      "show_in_related_panel": true
+    },
+    {
+      "doc_id": "kaizen_event",
+      "relation_type": "related",
+      "show_in_related_panel": true
+    },
+    {
+      "doc_id": "improvement_result",
+      "relation_type": "related",
+      "show_in_related_panel": true
+    },
+    {
+      "doc_id": "bottleneck_issue",
+      "relation_type": "related",
+      "show_in_related_panel": true
+    },
+    {
+      "doc_id": "corrective_action",
+      "relation_type": "related",
+      "show_in_related_panel": true
+    }
+  ],
+  "lookup_rules": [],
+  "fetch_rules": [],
+  "reference_map": {
+    "primary_reference_field": "reference_no",
+    "reference_labels": []
+  },
+  "relation_rules": {
+    "parent_doc": null,
+    "child_docs": [],
+    "show_related_panel": true
+  },
+  "borrowed_fields": [
+    {
+      "description": "expected benefit from improvement_idea"
+    },
+    {
+      "description": "issue context from bottleneck or quality cases"
+    }
+  ],
+  "ui_panels": {
+    "show_activity_log": true,
+    "show_comments": true,
+    "show_assignments": true,
+    "show_related_docs": true
+  },
+  "integration": {
+    "external_refs": [],
+    "sync_rules": []
+  },
+  "runtime_hints": {
+    "doc_key": "improvement_project",
+    "supports_related_lookup": true,
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "business_objective": "capture improvement ideas, run improvement initiatives, and verify the realized benefit",
+      "actors": [
+        "improvement lead",
+        "sponsor",
+        "team participants"
+      ],
+      "start_condition": "an operational gap or improvement idea is identified",
+      "ordered_steps": [
+        "Launch the improvement project."
+      ],
+      "primary_actions": [
+        "create",
+        "assign",
+        "start"
+      ],
+      "primary_transitions": [
+        "improvement_project: opened -> assigned -> in_progress"
+      ],
+      "downstream_effects": [
+        "feeds planning, quality, and management performance improvement"
+      ]
+    }
+  }
+}

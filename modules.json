@@ -1,0 +1,9 @@
+{
+  "modules": [
+    "continuous_improvement",
+    "operations_planning",
+    "process_management",
+    "quality_control",
+    "service_operations"
+  ]
+}

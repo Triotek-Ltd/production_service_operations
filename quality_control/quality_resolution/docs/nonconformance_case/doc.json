@@ -1,0 +1,27 @@
+{
+  "doc_key": "nonconformance_case",
+  "doc_title": "Nonconformance Case",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "quality_control",
+  "submodule_id": "quality_resolution",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "quality_control",
+    "submodule": "quality_resolution",
+    "reference_doc_id": "nonconformance_case",
+    "evidence_gaps": [
+      "disposition taxonomy",
+      "quarantine/rework rules"
+    ]
+  }
+}

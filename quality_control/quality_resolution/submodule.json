@@ -1,0 +1,8 @@
+{
+  "id": "quality_resolution",
+  "title": "Quality Resolution",
+  "app_id": "production_service_operations",
+  "module_id": "quality_control",
+  "type": "submodule",
+  "status": "draft"
+}

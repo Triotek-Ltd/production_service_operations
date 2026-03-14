@@ -1,0 +1,133 @@
+{
+  "doc_id": "service_delivery_record",
+  "doc_title": "Service Delivery Record",
+  "archetype": "ledger",
+  "doc_kind": "ledger",
+  "actions": [
+    "record",
+    "review",
+    "confirm",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "draft",
+    "states": [
+      "draft",
+      "completed",
+      "confirmed",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ]
+  },
+  "related_doc_count": 2,
+  "fetch_rule_count": 0,
+  "action_handler_count": 4,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "posting_flow",
+      "supports_reconciliation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "draft",
+      "completed",
+      "confirmed",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "posting_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "posting_date": "posting_date",
+      "delivered_date": "schedule_marker"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "delivery_code",
+      "source_service_order",
+      "delivered_date"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "posting_date",
+      "workflow_state"
+    ],
+    "initial_state": "draft",
+    "lifecycle_states": [
+      "draft",
+      "completed",
+      "confirmed",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ],
+    "action_targets": {
+      "record": null,
+      "review": null,
+      "confirm": "confirmed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "receive a service request, schedule resources, deliver the service, confirm completion, and collect service feedback",
+    "actors": [
+      "service coordinator",
+      "assigned technician or team",
+      "customer",
+      "supervisor"
+    ],
+    "start_condition": "a customer service request or order is received",
+    "ordered_steps": [
+      "Record delivery completion and customer confirmation."
+    ],
+    "primary_actions": [
+      "record",
+      "review",
+      "confirm"
+    ],
+    "primary_transitions": [
+      "service_delivery_record: draft -> completed -> confirmed"
+    ],
+    "downstream_effects": [
+      "service history feeds billing, customer support, quality review, and continuous improvement",
+      "consulting narratives",
+      "backend implementation walkthroughs",
+      "demo scripts",
+      "operational manuals",
+      "financial reporting",
+      "inventory management",
+      "warehouse operations",
+      "quality control",
+      "sales forecasting"
+    ]
+  },
+  "related_docs": [
+    "service_order",
+    "service_feedback"
+  ],
+  "borrowed_fields": [
+    "order context from service_order"
+  ]
+}

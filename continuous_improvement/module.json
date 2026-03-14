@@ -1,0 +1,8 @@
+{
+  "id": "continuous_improvement",
+  "title": "Continuous Improvement",
+  "app_id": "production_service_operations",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

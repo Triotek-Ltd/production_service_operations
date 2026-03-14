@@ -1,0 +1,8 @@
+{
+  "id": "service_operations",
+  "title": "Service Operations",
+  "app_id": "production_service_operations",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

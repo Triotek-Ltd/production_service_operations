@@ -1,0 +1,147 @@
+{
+  "doc_id": "service_feedback",
+  "doc_title": "Service Feedback",
+  "archetype": "transaction",
+  "doc_kind": "transaction",
+  "actions": [
+    "capture",
+    "review",
+    "escalate",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "open",
+    "states": [
+      "open",
+      "received",
+      "reviewed",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 3,
+  "fetch_rule_count": 0,
+  "action_handler_count": 5,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "transaction_flow",
+      "supports_submission": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": true
+    },
+    "integration_profile": {
+      "external_sync_enabled": true,
+      "tracks_external_refs": true
+    },
+    "lifecycle_states": [
+      "open",
+      "received",
+      "reviewed",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": true
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "transaction_date"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "transaction_date": "transaction_date",
+      "party": "primary_party",
+      "currency": "currency_code",
+      "total_amount": "total_amount",
+      "customer": "party_reference"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "feedback_code",
+      "service_order",
+      "customer"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "transaction_date",
+      "party",
+      "total_amount",
+      "workflow_state"
+    ],
+    "initial_state": "open",
+    "lifecycle_states": [
+      "open",
+      "received",
+      "reviewed",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "capture": null,
+      "review": "reviewed",
+      "escalate": null,
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "receive a service request, schedule resources, deliver the service, confirm completion, and collect service feedback",
+    "actors": [
+      "service coordinator",
+      "assigned technician or team",
+      "customer",
+      "supervisor"
+    ],
+    "start_condition": "a customer service request or order is received",
+    "ordered_steps": [
+      "Capture service feedback."
+    ],
+    "primary_actions": [
+      "capture",
+      "review",
+      "escalate",
+      "close"
+    ],
+    "primary_transitions": [
+      "service_feedback: opened -> reviewed -> closed"
+    ],
+    "downstream_effects": [
+      "service history feeds billing, customer support, quality review, and continuous improvement",
+      "consulting narratives",
+      "backend implementation walkthroughs",
+      "demo scripts",
+      "operational manuals",
+      "financial reporting",
+      "inventory management",
+      "warehouse operations",
+      "quality control",
+      "sales forecasting"
+    ]
+  },
+  "related_docs": [
+    "service_order",
+    "service_delivery_record",
+    "service_case"
+  ],
+  "borrowed_fields": [
+    "service context from linked service records"
+  ]
+}

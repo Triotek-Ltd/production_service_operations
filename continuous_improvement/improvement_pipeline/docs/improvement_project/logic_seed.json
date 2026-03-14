@@ -1,0 +1,136 @@
+{
+  "doc_id": "improvement_project",
+  "doc_title": "Improvement Project",
+  "archetype": "workflow_case",
+  "doc_kind": "workflow_case",
+  "actions": [
+    "create",
+    "assign",
+    "activate",
+    "track",
+    "validate",
+    "close",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "planned",
+    "states": [
+      "planned",
+      "active",
+      "validated",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ]
+  },
+  "related_doc_count": 5,
+  "fetch_rule_count": 0,
+  "action_handler_count": 7,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "case_flow",
+      "supports_assignment": true,
+      "supports_escalation": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": false
+    },
+    "lifecycle_states": [
+      "planned",
+      "active",
+      "validated",
+      "closed",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "owner": "actor_reference"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "project_code",
+      "source_idea",
+      "owner"
+    ],
+    "list_columns": [
+      "title",
+      "reference_no",
+      "workflow_state",
+      "modified"
+    ],
+    "initial_state": "planned",
+    "lifecycle_states": [
+      "planned",
+      "active",
+      "validated",
+      "closed",
+      "archived"
+    ],
+    "terminal_states": [
+      "closed",
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "assign": null,
+      "activate": "active",
+      "track": null,
+      "validate": null,
+      "close": "closed",
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "capture improvement ideas, run improvement initiatives, and verify the realized benefit",
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "start_condition": "an operational gap or improvement idea is identified",
+    "ordered_steps": [
+      "Launch the improvement project."
+    ],
+    "primary_actions": [
+      "create",
+      "assign",
+      "start"
+    ],
+    "primary_transitions": [
+      "improvement_project: opened -> assigned -> in_progress"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ]
+  },
+  "related_docs": [
+    "improvement_idea",
+    "kaizen_event",
+    "improvement_result",
+    "bottleneck_issue",
+    "corrective_action"
+  ],
+  "borrowed_fields": [
+    "expected benefit from improvement_idea",
+    "issue context from bottleneck or quality cases"
+  ]
+}

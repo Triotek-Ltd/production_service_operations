@@ -1,0 +1,125 @@
+{
+  "doc_id": "kaizen_event",
+  "doc_title": "Kaizen Event",
+  "archetype": "event",
+  "doc_kind": "event",
+  "actions": [
+    "create",
+    "schedule",
+    "run",
+    "complete",
+    "archive"
+  ],
+  "lifecycle": {
+    "initial_state": "planned",
+    "states": [
+      "planned",
+      "active",
+      "completed",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ]
+  },
+  "related_doc_count": 2,
+  "fetch_rule_count": 0,
+  "action_handler_count": 5,
+  "archetype_profile": {
+    "workflow_profile": {
+      "mode": "event_schedule",
+      "supports_timing": true
+    },
+    "reporting_profile": {
+      "supports_snapshots": true,
+      "supports_outputs": false
+    },
+    "integration_profile": {
+      "external_sync_enabled": false
+    },
+    "lifecycle_states": [
+      "planned",
+      "active",
+      "completed",
+      "archived"
+    ],
+    "is_transactional": false
+  },
+  "contract_summary": {
+    "title_field": "title",
+    "status_field": "workflow_state",
+    "reference_field": "reference_no",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "field_purposes": {
+      "workflow_state": "lifecycle_state",
+      "start_at": "event_start",
+      "end_at": "event_end",
+      "facilitator": "actor_reference"
+    },
+    "search_fields": [
+      "title",
+      "reference_no",
+      "description",
+      "event_code",
+      "event_date_range",
+      "facilitator"
+    ],
+    "list_columns": [
+      "title",
+      "start_at",
+      "end_at",
+      "workflow_state"
+    ],
+    "initial_state": "planned",
+    "lifecycle_states": [
+      "planned",
+      "active",
+      "completed",
+      "archived"
+    ],
+    "terminal_states": [
+      "archived"
+    ],
+    "action_targets": {
+      "create": null,
+      "schedule": null,
+      "run": null,
+      "complete": null,
+      "archive": "archived"
+    }
+  },
+  "workflow_hints": {
+    "business_objective": "capture improvement ideas, run improvement initiatives, and verify the realized benefit",
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "start_condition": "an operational gap or improvement idea is identified",
+    "ordered_steps": [
+      "Execute kaizen or focused improvement events."
+    ],
+    "primary_actions": [
+      "create",
+      "run",
+      "close"
+    ],
+    "primary_transitions": [
+      "kaizen_event: planned -> active -> closed"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ]
+  },
+  "related_docs": [
+    "improvement_project",
+    "improvement_result"
+  ],
+  "borrowed_fields": [
+    "target area",
+    "owner from improvement_project"
+  ]
+}

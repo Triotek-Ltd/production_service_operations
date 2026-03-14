@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "inspection_control",
+    "quality_resolution"
+  ]
+}

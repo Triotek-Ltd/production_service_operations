@@ -1,0 +1,8 @@
+{
+  "docs": [
+    "service_delivery_record",
+    "service_feedback",
+    "service_order",
+    "service_schedule"
+  ]
+}

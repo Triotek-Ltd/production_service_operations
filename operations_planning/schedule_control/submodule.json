@@ -1,0 +1,8 @@
+{
+  "id": "schedule_control",
+  "title": "Schedule Control",
+  "app_id": "production_service_operations",
+  "module_id": "operations_planning",
+  "type": "submodule",
+  "status": "draft"
+}

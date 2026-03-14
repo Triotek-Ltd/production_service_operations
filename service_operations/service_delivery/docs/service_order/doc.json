@@ -1,0 +1,27 @@
+{
+  "doc_key": "service_order",
+  "doc_title": "Service Order",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "service_operations",
+  "submodule_id": "service_delivery",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "service_operations",
+    "submodule": "service_delivery",
+    "reference_doc_id": "service_order",
+    "evidence_gaps": [
+      "service-line/task schema",
+      "billing linkage"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+"""Action handler seed for nonconformance_case:close."""
+
+from __future__ import annotations
+
+
+DOC_ID = "nonconformance_case"
+ACTION_ID = "close"
+ACTION_RULE = {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'closed'}
+
+STATE_FIELD = 'workflow_state'
+WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence']}
+
+def handle_close(payload: dict, context: dict | None = None) -> dict:
+    context = context or {}
+    next_state = ACTION_RULE.get("transitions_to")
+    updates = {STATE_FIELD: next_state} if STATE_FIELD and next_state else {}
+    return {
+        "doc_id": DOC_ID,
+        "action_id": ACTION_ID,
+        "payload": payload,
+        "context": context,
+        "allowed_in_states": ACTION_RULE.get("allowed_in_states", []),
+        "next_state": next_state,
+        "updates": updates,
+        "workflow_objective": WORKFLOW_HINTS.get("business_objective"),
+    }

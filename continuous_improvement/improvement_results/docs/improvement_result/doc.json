@@ -1,0 +1,27 @@
+{
+  "doc_key": "improvement_result",
+  "doc_title": "Improvement Result",
+  "doc_kind": "ledger",
+  "status": "draft",
+  "module_id": "continuous_improvement",
+  "submodule_id": "improvement_results",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "ledger",
+  "classification": {
+    "archetype": "ledger",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "continuous_improvement",
+    "submodule": "improvement_results",
+    "reference_doc_id": "improvement_result",
+    "evidence_gaps": [
+      "validation methodology",
+      "benefit-financialization rules"
+    ]
+  }
+}

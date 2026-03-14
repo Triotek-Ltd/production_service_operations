@@ -1,0 +1,8 @@
+{
+  "id": "service_scheduling",
+  "title": "Service Scheduling",
+  "app_id": "production_service_operations",
+  "module_id": "service_operations",
+  "type": "submodule",
+  "status": "draft"
+}

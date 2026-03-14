@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "process_definitions",
+    "process_execution"
+  ]
+}

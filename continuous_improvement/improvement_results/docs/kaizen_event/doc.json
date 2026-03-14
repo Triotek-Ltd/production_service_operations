@@ -1,0 +1,27 @@
+{
+  "doc_key": "kaizen_event",
+  "doc_title": "Kaizen Event",
+  "doc_kind": "event",
+  "status": "draft",
+  "module_id": "continuous_improvement",
+  "submodule_id": "improvement_results",
+  "app_id": "production_service_operations",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "event",
+  "classification": {
+    "archetype": "event",
+    "bundle": "operations"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "operations",
+    "app": "production_service_operations",
+    "module": "continuous_improvement",
+    "submodule": "improvement_results",
+    "reference_doc_id": "kaizen_event",
+    "evidence_gaps": [
+      "event-output capture",
+      "action follow-through rules"
+    ]
+  }
+}
