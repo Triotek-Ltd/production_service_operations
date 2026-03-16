@@ -67,7 +67,10 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "schedule_status": "status_flag"
+      "schedule_status": "status_flag",
+      "related_production_plan": "relation_collection",
+      "related_capacity_plan": "relation_collection",
+      "related_service_schedule": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -128,8 +131,26 @@
     ],
     "downstream_effects": [
       "feeds process execution, service scheduling, and procurement planning"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "planner"
+      ],
+      "publish": [
+        "planner"
+      ],
+      "close": [
+        "planner"
+      ],
+      "archive": [
+        "planner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds process execution, service scheduling, and procurement planning"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "production_plan",
     "capacity_plan",

@@ -62,7 +62,10 @@
       "transaction_date": "transaction_date",
       "party": "primary_party",
       "currency": "currency_code",
-      "total_amount": "total_amount"
+      "total_amount": "total_amount",
+      "related_production_plan": "relation_collection",
+      "related_sales_forecast": "relation_collection",
+      "related_forecast_output": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -120,8 +123,26 @@
     ],
     "downstream_effects": [
       "feeds process execution, service scheduling, and procurement planning"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "planner"
+      ],
+      "review": [
+        "operations lead"
+      ],
+      "approve": [
+        "operations lead"
+      ],
+      "archive": [
+        "planner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds process execution, service scheduling, and procurement planning"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "production_plan",
     "sales_forecast",

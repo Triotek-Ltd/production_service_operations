@@ -263,6 +263,78 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_process_run",
+      "label": "Related Process Run",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "process_run",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_capacity_plan",
+      "label": "Related Capacity Plan",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "capacity_plan",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_improvement_project",
+      "label": "Related Improvement Project",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "improvement_project",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -286,7 +358,11 @@
       "impact_estimate",
       "owner"
     ],
-    "relations": [],
+    "relations": [
+      "related_process_run",
+      "related_capacity_plan",
+      "related_improvement_project"
+    ],
     "amounts": [],
     "dates": [
       "issue_start_time"
@@ -401,17 +477,40 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
-        "review",
+        "create",
         "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "investigate",
+        "mitigate",
+        "escalate",
+        "close",
         "archive"
+      ]
+    },
+    {
+      "role_id": "process owner",
+      "actions": [
+        "view",
+        "list",
+        "create",
+        "assign",
+        "close",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "operator",
+      "actions": [
+        "view",
+        "list"
+      ]
+    },
+    {
+      "role_id": "improvement lead",
+      "actions": [
+        "view",
+        "list"
       ]
     }
   ],

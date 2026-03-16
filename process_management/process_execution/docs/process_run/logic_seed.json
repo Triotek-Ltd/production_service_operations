@@ -68,7 +68,11 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "result_status": "status_flag"
+      "result_status": "status_flag",
+      "related_process_definition": "relation_collection",
+      "related_inspection_record": "relation_collection",
+      "related_bottleneck_issue": "relation_collection",
+      "related_work_instruction": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -130,8 +134,26 @@
     ],
     "downstream_effects": [
       "supports quality control, improvement, and operational consistency"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "process owner"
+      ],
+      "pause": [
+        "process owner"
+      ],
+      "close": [
+        "process owner"
+      ],
+      "archive": [
+        "process owner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "supports quality control, improvement, and operational consistency"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "process_definition",
     "inspection_record",

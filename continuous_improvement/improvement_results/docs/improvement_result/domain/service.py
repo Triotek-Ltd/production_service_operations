@@ -5,9 +5,11 @@ from __future__ import annotations
 
 ARCHETYPE_PROFILE = {'workflow_profile': {'mode': 'posting_flow', 'supports_reconciliation': True}, 'reporting_profile': {'supports_snapshots': True, 'supports_outputs': True}, 'integration_profile': {'external_sync_enabled': True, 'tracks_external_refs': True}, 'lifecycle_states': ['draft', 'validated', 'archived'], 'is_transactional': True}
 
-CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state', 'posting_date'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'posting_date': 'posting_date', 'validation_date': 'schedule_marker'}, 'search_fields': ['title', 'reference_no', 'description', 'result_code', 'linked_idea_project_event', 'before_metric'], 'list_columns': ['title', 'reference_no', 'posting_date', 'workflow_state'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'validated', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'record': None, 'review': None, 'validate': None, 'archive': 'archived'}}
+CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state', 'posting_date'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'posting_date': 'posting_date', 'validation_date': 'schedule_marker', 'related_improvement_idea': 'relation_collection', 'related_improvement_project': 'relation_collection', 'related_kaizen_event': 'relation_collection'}, 'search_fields': ['title', 'reference_no', 'description', 'result_code', 'linked_idea_project_event', 'before_metric'], 'list_columns': ['title', 'reference_no', 'posting_date', 'workflow_state'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'validated', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'record': None, 'review': None, 'validate': None, 'archive': 'archived'}}
 
-WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Validate and publish the improvement result.'], 'primary_actions': ['record', 'verify', 'publish', 'close'], 'primary_transitions': ['improvement_result: draft -> verified -> published -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement']}
+WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Validate and publish the improvement result.'], 'primary_actions': ['record', 'verify', 'publish', 'close'], 'primary_transitions': ['improvement_result: draft -> verified -> published -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'record': ['improvement lead'], 'review': ['sponsor'], 'archive': ['improvement lead']}}
+
+SIDE_EFFECT_HINTS = {'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'related_docs': ['improvement_idea', 'improvement_project', 'kaizen_event'], 'action_targets': {'record': None, 'review': None, 'validate': None, 'archive': 'archived'}, 'action_side_effects_file': 'side_effects.json'}
 
 class DomainService:
     doc_id = "improvement_result"
@@ -63,12 +65,28 @@ class DomainService:
     def after_update(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         return serialized_data
 
+    def after_action(
+        self,
+        instance,
+        action_id: str,
+        payload: dict,
+        action_result: dict,
+        context: dict | None = None,
+    ) -> dict:
+        return {
+            "updates": {},
+            "side_effects": [],
+        }
+
     def shape_retrieve_data(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         serialized_data.setdefault("_business_capabilities", self.business_capabilities())
         return serialized_data
 
     def workflow_objective(self) -> str | None:
         return WORKFLOW_HINTS.get("business_objective")
+
+    def side_effect_hints(self) -> dict:
+        return SIDE_EFFECT_HINTS
 
     def business_capabilities(self) -> dict:
         return {

@@ -67,7 +67,9 @@
         "issue_flag"
       ],
       "relations": [
-        "service_order"
+        "service_order",
+        "related_service_delivery_record",
+        "related_service_case"
       ],
       "amounts": [
         "currency",
@@ -428,6 +430,54 @@
           "filterable": true,
           "sortable": true
         }
+      },
+      {
+        "field_id": "related_service_delivery_record",
+        "label": "Related Service Delivery Record",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "service_delivery_record",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
+      },
+      {
+        "field_id": "related_service_case",
+        "label": "Related Service Case",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "service_case",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
       }
     ],
     "title_field": "title",
@@ -518,16 +568,43 @@
       {
         "role_id": "System Manager",
         "actions": [
-          "create",
-          "update",
           "view",
           "list",
-          "record",
+          "capture",
           "review",
-          "assign",
-          "track",
-          "monitor",
-          "confirm",
+          "escalate",
+          "close",
+          "archive"
+        ]
+      },
+      {
+        "role_id": "service coordinator",
+        "actions": [
+          "view",
+          "list",
+          "review"
+        ]
+      },
+      {
+        "role_id": "assigned technician or team",
+        "actions": [
+          "view",
+          "list"
+        ]
+      },
+      {
+        "role_id": "customer",
+        "actions": [
+          "view",
+          "list"
+        ]
+      },
+      {
+        "role_id": "supervisor",
+        "actions": [
+          "view",
+          "list",
+          "close",
           "archive"
         ]
       }
@@ -612,7 +689,20 @@
         "show_in_related_panel": true
       }
     ],
-    "lookup_rules": [],
+    "lookup_rules": [
+      {
+        "field_id": "related_service_delivery_record",
+        "doc_id": "service_delivery_record",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      },
+      {
+        "field_id": "related_service_case",
+        "doc_id": "service_case",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      }
+    ],
     "fetch_rules": [],
     "reference_map": {
       "primary_reference_field": "reference_no",
@@ -620,7 +710,10 @@
     },
     "relation_rules": {
       "parent_doc": null,
-      "child_docs": [],
+      "child_docs": [
+        "service_delivery_record",
+        "service_case"
+      ],
       "show_related_panel": true
     },
     "borrowed_fields": [
@@ -674,8 +767,20 @@
           "warehouse operations",
           "quality control",
           "sales forecasting"
-        ]
-      }
+        ],
+        "action_actors": {
+          "review": [
+            "service coordinator"
+          ],
+          "close": [
+            "supervisor"
+          ],
+          "archive": [
+            "supervisor"
+          ]
+        }
+      },
+      "action_side_effects_file": "side_effects.json"
     }
   },
   "classification": {
@@ -755,6 +860,9 @@
       "reports": "reports/service.py",
       "integrations": "integrations/service.py"
     },
+    "runtime_contract": {
+      "side_effects_file": "side_effects.json"
+    },
     "action_handlers": {
       "base_dir": "actions",
       "registry": "actions/registry.py",
@@ -772,6 +880,55 @@
       "doc_kind": "transaction"
     }
   },
+  "testing": {
+    "seeded": true,
+    "api_base_path": "/apis/production_service_operations/service_operations/service_delivery/service_feedback/",
+    "status_field": "workflow_state",
+    "initial_state": "open",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "transaction_date"
+    ],
+    "transition_scenarios": [
+      {
+        "action_id": "review",
+        "source_state": "open",
+        "target_state": "reviewed",
+        "disallowed_state": "closed"
+      },
+      {
+        "action_id": "close",
+        "source_state": "open",
+        "target_state": "closed",
+        "disallowed_state": "closed"
+      },
+      {
+        "action_id": "archive",
+        "source_state": "open",
+        "target_state": "archived",
+        "disallowed_state": "closed"
+      }
+    ],
+    "related_docs": [
+      "service_order",
+      "service_delivery_record",
+      "service_case"
+    ],
+    "downstream_effects": [
+      "service history feeds billing, customer support, quality review, and continuous improvement",
+      "consulting narratives",
+      "backend implementation walkthroughs",
+      "demo scripts",
+      "operational manuals",
+      "financial reporting",
+      "inventory management",
+      "warehouse operations",
+      "quality control",
+      "sales forecasting"
+    ],
+    "action_side_effects_file": "side_effects.json"
+  },
   "runtime": {
     "source_of_truth": "doc_folder",
     "generated_from": [
@@ -779,7 +936,8 @@
       "schema.json",
       "actions.json",
       "settings.json",
-      "logic_seed.json"
+      "logic_seed.json",
+      "side_effects.json"
     ],
     "generator": "plug.apps.doc.file_handler"
   }

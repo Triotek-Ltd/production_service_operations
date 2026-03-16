@@ -262,6 +262,54 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_process_definition",
+      "label": "Related Process Definition",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "process_definition",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_inspection_record",
+      "label": "Related Inspection Record",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "inspection_record",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -286,7 +334,10 @@
       "quality_note",
       "publication_state"
     ],
-    "relations": [],
+    "relations": [
+      "related_process_definition",
+      "related_inspection_record"
+    ],
     "amounts": [],
     "dates": [],
     "parties": [],
@@ -379,17 +430,39 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
+        "create",
+        "update",
         "review",
-        "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "publish",
         "archive"
+      ]
+    },
+    {
+      "role_id": "process owner",
+      "actions": [
+        "view",
+        "list",
+        "create",
+        "update",
+        "publish",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "operator",
+      "actions": [
+        "view",
+        "list",
+        "review"
+      ]
+    },
+    {
+      "role_id": "improvement lead",
+      "actions": [
+        "view",
+        "list"
       ]
     }
   ],

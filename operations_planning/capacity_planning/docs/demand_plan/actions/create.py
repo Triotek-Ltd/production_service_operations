@@ -8,7 +8,7 @@ ACTION_ID = "create"
 ACTION_RULE = {'allowed_in_states': ['draft', 'approved', 'active', 'revised'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Review demand inputs and planning assumptions.'], 'primary_actions': ['create', 'review', 'approve'], 'primary_transitions': ['demand_plan: draft -> approved'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning']}
+WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Review demand inputs and planning assumptions.'], 'primary_actions': ['create', 'review', 'approve'], 'primary_transitions': ['demand_plan: draft -> approved'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'review': ['operations lead'], 'approve': ['operations lead'], 'archive': ['planner']}}
 
 def handle_create(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

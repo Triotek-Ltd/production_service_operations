@@ -5,9 +5,11 @@ from __future__ import annotations
 
 ARCHETYPE_PROFILE = {'workflow_profile': {'mode': 'case_flow', 'supports_assignment': True, 'supports_escalation': True}, 'reporting_profile': {'supports_snapshots': True, 'supports_outputs': False}, 'integration_profile': {'external_sync_enabled': False}, 'lifecycle_states': ['opened', 'contained', 'in_review', 'resolved', 'closed', 'archived'], 'is_transactional': False}
 
-CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'containment_status': 'status_flag'}, 'search_fields': ['title', 'reference_no', 'description', 'case_code', 'source_inspection', 'defect_category'], 'list_columns': ['title', 'reference_no', 'workflow_state', 'modified'], 'initial_state': 'opened', 'lifecycle_states': ['opened', 'contained', 'in_review', 'resolved', 'closed', 'archived'], 'terminal_states': ['closed', 'archived'], 'action_targets': {'create': None, 'contain': None, 'review': 'in_review', 'disposition': None, 'close': 'closed', 'archive': 'archived'}}
+CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'containment_status': 'status_flag', 'related_inspection_record': 'relation_collection', 'related_corrective_action': 'relation_collection'}, 'search_fields': ['title', 'reference_no', 'description', 'case_code', 'source_inspection', 'defect_category'], 'list_columns': ['title', 'reference_no', 'workflow_state', 'modified'], 'initial_state': 'opened', 'lifecycle_states': ['opened', 'contained', 'in_review', 'resolved', 'closed', 'archived'], 'terminal_states': ['closed', 'archived'], 'action_targets': {'create': None, 'contain': None, 'review': 'in_review', 'disposition': None, 'close': 'closed', 'archive': 'archived'}}
 
-WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence']}
+WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence'], 'action_actors': {'create': ['inspector'], 'review': ['quality lead'], 'close': ['process owner'], 'archive': ['process owner']}}
+
+SIDE_EFFECT_HINTS = {'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence'], 'related_docs': ['inspection_record', 'corrective_action'], 'action_targets': {'create': None, 'contain': None, 'review': 'in_review', 'disposition': None, 'close': 'closed', 'archive': 'archived'}, 'action_side_effects_file': 'side_effects.json'}
 
 class DomainService:
     doc_id = "nonconformance_case"
@@ -63,12 +65,28 @@ class DomainService:
     def after_update(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         return serialized_data
 
+    def after_action(
+        self,
+        instance,
+        action_id: str,
+        payload: dict,
+        action_result: dict,
+        context: dict | None = None,
+    ) -> dict:
+        return {
+            "updates": {},
+            "side_effects": [],
+        }
+
     def shape_retrieve_data(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         serialized_data.setdefault("_business_capabilities", self.business_capabilities())
         return serialized_data
 
     def workflow_objective(self) -> str | None:
         return WORKFLOW_HINTS.get("business_objective")
+
+    def side_effect_hints(self) -> dict:
+        return SIDE_EFFECT_HINTS
 
     def business_capabilities(self) -> dict:
         return {

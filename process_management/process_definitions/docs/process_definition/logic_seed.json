@@ -58,7 +58,10 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "owner": "actor_reference"
+      "owner": "actor_reference",
+      "related_work_instruction": "relation_collection",
+      "related_process_run": "relation_collection",
+      "related_quality_standard": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -116,8 +119,32 @@
     ],
     "downstream_effects": [
       "supports quality control, improvement, and operational consistency"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "process owner"
+      ],
+      "update": [
+        "process owner"
+      ],
+      "review": [
+        "operator"
+      ],
+      "approve": [
+        "operator"
+      ],
+      "publish": [
+        "process owner"
+      ],
+      "archive": [
+        "process owner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "supports quality control, improvement, and operational consistency"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "work_instruction",
     "process_run",

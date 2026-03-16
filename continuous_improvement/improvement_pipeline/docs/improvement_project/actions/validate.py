@@ -8,7 +8,7 @@ ACTION_ID = "validate"
 ACTION_RULE = {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Launch the improvement project.'], 'primary_actions': ['create', 'assign', 'start'], 'primary_transitions': ['improvement_project: opened -> assigned -> in_progress'], 'downstream_effects': ['feeds planning, quality, and management performance improvement']}
+WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Launch the improvement project.'], 'primary_actions': ['create', 'assign', 'start'], 'primary_transitions': ['improvement_project: opened -> assigned -> in_progress'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'assign': ['improvement lead'], 'activate': ['improvement lead'], 'track': ['improvement lead'], 'close': ['improvement lead'], 'archive': ['improvement lead']}}
 
 def handle_validate(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

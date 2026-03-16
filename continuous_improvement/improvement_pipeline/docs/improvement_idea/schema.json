@@ -272,6 +272,78 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_improvement_project",
+      "label": "Related Improvement Project",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "improvement_project",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_kaizen_event",
+      "label": "Related Kaizen Event",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "kaizen_event",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_improvement_result",
+      "label": "Related Improvement Result",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "improvement_result",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -295,7 +367,11 @@
       "idea_summary",
       "expected_benefit"
     ],
-    "relations": [],
+    "relations": [
+      "related_improvement_project",
+      "related_kaizen_event",
+      "related_improvement_result"
+    ],
     "amounts": [],
     "dates": [],
     "parties": [],
@@ -400,17 +476,41 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
+        "create",
         "review",
-        "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "approve",
+        "reject",
+        "close",
         "archive"
+      ]
+    },
+    {
+      "role_id": "improvement lead",
+      "actions": [
+        "view",
+        "list",
+        "create",
+        "close",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "sponsor",
+      "actions": [
+        "view",
+        "list",
+        "review",
+        "approve",
+        "reject"
+      ]
+    },
+    {
+      "role_id": "team participants",
+      "actions": [
+        "view",
+        "list"
       ]
     }
   ],

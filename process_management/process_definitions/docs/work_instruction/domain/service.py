@@ -5,9 +5,11 @@ from __future__ import annotations
 
 ARCHETYPE_PROFILE = {'workflow_profile': {'mode': 'configuration_control', 'case_management': False}, 'reporting_profile': {'supports_snapshots': False, 'supports_outputs': False}, 'integration_profile': {'external_sync_enabled': True}, 'lifecycle_states': ['draft', 'approved', 'published', 'superseded', 'archived'], 'is_transactional': False}
 
-CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state'], 'field_purposes': {'workflow_state': 'lifecycle_state'}, 'search_fields': ['title', 'reference_no', 'description', 'instruction_code', 'version', 'process_link'], 'list_columns': ['title', 'reference_no', 'workflow_state', 'modified'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'approved', 'published', 'superseded', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'create': None, 'update': None, 'review': None, 'publish': 'published', 'archive': 'archived'}}
+CONTRACT = {'title_field': 'title', 'status_field': 'workflow_state', 'reference_field': 'reference_no', 'required_fields': ['title', 'workflow_state'], 'field_purposes': {'workflow_state': 'lifecycle_state', 'related_process_definition': 'relation_collection', 'related_inspection_record': 'relation_collection'}, 'search_fields': ['title', 'reference_no', 'description', 'instruction_code', 'version', 'process_link'], 'list_columns': ['title', 'reference_no', 'workflow_state', 'modified'], 'initial_state': 'draft', 'lifecycle_states': ['draft', 'approved', 'published', 'superseded', 'archived'], 'terminal_states': ['archived'], 'action_targets': {'create': None, 'update': None, 'review': None, 'publish': 'published', 'archive': 'archived'}}
 
-WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Publish or revise the process definition.', 'Resolve process issues and update instructions if needed.'], 'primary_actions': ['create', 'review', 'approve', 'publish', 'resolve', 'close', 'update'], 'primary_transitions': ['work_instruction: draft -> active'], 'downstream_effects': ['supports quality control, improvement, and operational consistency']}
+WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Publish or revise the process definition.', 'Resolve process issues and update instructions if needed.'], 'primary_actions': ['create', 'review', 'approve', 'publish', 'resolve', 'close', 'update'], 'primary_transitions': ['work_instruction: draft -> active'], 'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'action_actors': {'create': ['process owner'], 'update': ['process owner'], 'review': ['operator'], 'publish': ['process owner'], 'archive': ['process owner']}}
+
+SIDE_EFFECT_HINTS = {'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'related_docs': ['process_definition', 'inspection_record'], 'action_targets': {'create': None, 'update': None, 'review': None, 'publish': 'published', 'archive': 'archived'}, 'action_side_effects_file': 'side_effects.json'}
 
 class DomainService:
     doc_id = "work_instruction"
@@ -63,12 +65,28 @@ class DomainService:
     def after_update(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         return serialized_data
 
+    def after_action(
+        self,
+        instance,
+        action_id: str,
+        payload: dict,
+        action_result: dict,
+        context: dict | None = None,
+    ) -> dict:
+        return {
+            "updates": {},
+            "side_effects": [],
+        }
+
     def shape_retrieve_data(self, instance, serialized_data: dict, context: dict | None = None) -> dict:
         serialized_data.setdefault("_business_capabilities", self.business_capabilities())
         return serialized_data
 
     def workflow_objective(self) -> str | None:
         return WORKFLOW_HINTS.get("business_objective")
+
+    def side_effect_hints(self) -> dict:
+        return SIDE_EFFECT_HINTS
 
     def business_capabilities(self) -> dict:
         return {

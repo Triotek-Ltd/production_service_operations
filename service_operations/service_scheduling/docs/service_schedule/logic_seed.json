@@ -66,7 +66,10 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "schedule_date": "schedule_marker"
+      "schedule_date": "schedule_marker",
+      "related_service_order": "relation_collection",
+      "related_work_schedule": "relation_collection",
+      "related_service_delivery_record": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -136,8 +139,38 @@
       "warehouse operations",
       "quality control",
       "sales forecasting"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "service coordinator"
+      ],
+      "assign": [
+        "service coordinator"
+      ],
+      "dispatch": [
+        "assigned technician or team"
+      ],
+      "cancel": [
+        "supervisor"
+      ],
+      "archive": [
+        "supervisor"
+      ]
+    }
   },
+  "downstream_effects": [
+    "service history feeds billing, customer support, quality review, and continuous improvement",
+    "consulting narratives",
+    "backend implementation walkthroughs",
+    "demo scripts",
+    "operational manuals",
+    "financial reporting",
+    "inventory management",
+    "warehouse operations",
+    "quality control",
+    "sales forecasting"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "service_order",
     "work_schedule",

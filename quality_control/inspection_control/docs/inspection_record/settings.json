@@ -45,7 +45,44 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_quality_standard",
+      "doc_id": "quality_standard",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_nonconformance_case",
+      "doc_id": "nonconformance_case",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_corrective_action",
+      "doc_id": "corrective_action",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_goods_receipt",
+      "doc_id": "goods_receipt",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_process_run",
+      "doc_id": "process_run",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_service_order",
+      "doc_id": "service_order",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -53,7 +90,14 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "quality_standard",
+      "nonconformance_case",
+      "corrective_action",
+      "goods_receipt",
+      "process_run",
+      "service_order"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -105,7 +149,25 @@
       ],
       "downstream_effects": [
         "feeds process improvement, supplier review, service recovery, and audit evidence"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "inspector"
+        ],
+        "review": [
+          "quality lead"
+        ],
+        "reject": [
+          "quality lead"
+        ],
+        "close": [
+          "process owner"
+        ],
+        "archive": [
+          "process owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

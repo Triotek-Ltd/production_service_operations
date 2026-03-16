@@ -8,7 +8,7 @@ ACTION_ID = "archive"
 ACTION_RULE = {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'archived'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Capture and review the improvement idea.'], 'primary_actions': ['create', 'review', 'approve', 'reject'], 'primary_transitions': ['improvement_idea: draft -> in_review -> approved or rejected'], 'downstream_effects': ['feeds planning, quality, and management performance improvement']}
+WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Capture and review the improvement idea.'], 'primary_actions': ['create', 'review', 'approve', 'reject'], 'primary_transitions': ['improvement_idea: draft -> in_review -> approved or rejected'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'review': ['sponsor'], 'approve': ['sponsor'], 'reject': ['sponsor'], 'close': ['improvement lead'], 'archive': ['improvement lead']}}
 
 def handle_archive(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

@@ -38,7 +38,38 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_improvement_idea",
+      "doc_id": "improvement_idea",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_kaizen_event",
+      "doc_id": "kaizen_event",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_improvement_result",
+      "doc_id": "improvement_result",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_bottleneck_issue",
+      "doc_id": "bottleneck_issue",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_corrective_action",
+      "doc_id": "corrective_action",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -46,7 +77,13 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "improvement_idea",
+      "kaizen_event",
+      "improvement_result",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -92,7 +129,28 @@
       ],
       "downstream_effects": [
         "feeds planning, quality, and management performance improvement"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "improvement lead"
+        ],
+        "assign": [
+          "improvement lead"
+        ],
+        "activate": [
+          "improvement lead"
+        ],
+        "track": [
+          "improvement lead"
+        ],
+        "close": [
+          "improvement lead"
+        ],
+        "archive": [
+          "improvement lead"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_improvement_project",
+      "doc_id": "improvement_project",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_kaizen_event",
+      "doc_id": "kaizen_event",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_improvement_result",
+      "doc_id": "improvement_result",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "improvement_project",
+      "kaizen_event",
+      "improvement_result"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -80,7 +103,28 @@
       ],
       "downstream_effects": [
         "feeds planning, quality, and management performance improvement"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "improvement lead"
+        ],
+        "review": [
+          "sponsor"
+        ],
+        "approve": [
+          "sponsor"
+        ],
+        "reject": [
+          "sponsor"
+        ],
+        "close": [
+          "improvement lead"
+        ],
+        "archive": [
+          "improvement lead"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

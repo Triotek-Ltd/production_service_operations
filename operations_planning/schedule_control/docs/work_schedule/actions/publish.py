@@ -8,7 +8,7 @@ ACTION_ID = "publish"
 ACTION_RULE = {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'published'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Publish the executable work schedule.'], 'primary_actions': ['create', 'approve', 'publish'], 'primary_transitions': ['work_schedule: draft -> approved -> active'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning']}
+WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Publish the executable work schedule.'], 'primary_actions': ['create', 'approve', 'publish'], 'primary_transitions': ['work_schedule: draft -> approved -> active'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'publish': ['planner'], 'close': ['planner'], 'archive': ['planner']}}
 
 def handle_publish(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

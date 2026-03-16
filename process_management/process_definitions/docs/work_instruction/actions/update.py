@@ -8,7 +8,7 @@ ACTION_ID = "update"
 ACTION_RULE = {'allowed_in_states': ['draft', 'approved', 'published', 'superseded'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Publish or revise the process definition.', 'Resolve process issues and update instructions if needed.'], 'primary_actions': ['create', 'review', 'approve', 'publish', 'resolve', 'close', 'update'], 'primary_transitions': ['work_instruction: draft -> active'], 'downstream_effects': ['supports quality control, improvement, and operational consistency']}
+WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Publish or revise the process definition.', 'Resolve process issues and update instructions if needed.'], 'primary_actions': ['create', 'review', 'approve', 'publish', 'resolve', 'close', 'update'], 'primary_transitions': ['work_instruction: draft -> active'], 'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'action_actors': {'create': ['process owner'], 'update': ['process owner'], 'review': ['operator'], 'publish': ['process owner'], 'archive': ['process owner']}}
 
 def handle_update(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

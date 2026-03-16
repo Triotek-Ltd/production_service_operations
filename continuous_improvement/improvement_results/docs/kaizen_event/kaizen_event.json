@@ -60,7 +60,10 @@
         "participant_list",
         "event_outcome"
       ],
-      "relations": [],
+      "relations": [
+        "related_improvement_project",
+        "related_improvement_result"
+      ],
       "amounts": [],
       "dates": [
         "start_at",
@@ -366,6 +369,54 @@
           "filterable": true,
           "sortable": true
         }
+      },
+      {
+        "field_id": "related_improvement_project",
+        "label": "Related Improvement Project",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "improvement_project",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
+      },
+      {
+        "field_id": "related_improvement_result",
+        "label": "Related Improvement Result",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "improvement_result",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
       }
     ],
     "title_field": "title",
@@ -454,17 +505,36 @@
       {
         "role_id": "System Manager",
         "actions": [
-          "create",
-          "update",
           "view",
           "list",
-          "record",
-          "review",
-          "assign",
-          "track",
-          "monitor",
-          "confirm",
+          "create",
+          "schedule",
+          "run",
+          "complete",
           "archive"
+        ]
+      },
+      {
+        "role_id": "improvement lead",
+        "actions": [
+          "view",
+          "list",
+          "create",
+          "archive"
+        ]
+      },
+      {
+        "role_id": "sponsor",
+        "actions": [
+          "view",
+          "list"
+        ]
+      },
+      {
+        "role_id": "team participants",
+        "actions": [
+          "view",
+          "list"
         ]
       }
     ],
@@ -537,7 +607,20 @@
         "show_in_related_panel": true
       }
     ],
-    "lookup_rules": [],
+    "lookup_rules": [
+      {
+        "field_id": "related_improvement_project",
+        "doc_id": "improvement_project",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      },
+      {
+        "field_id": "related_improvement_result",
+        "doc_id": "improvement_result",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      }
+    ],
     "fetch_rules": [],
     "reference_map": {
       "primary_reference_field": "reference_no",
@@ -545,7 +628,10 @@
     },
     "relation_rules": {
       "parent_doc": null,
-      "child_docs": [],
+      "child_docs": [
+        "improvement_project",
+        "improvement_result"
+      ],
       "show_related_panel": true
     },
     "borrowed_fields": [
@@ -591,8 +677,17 @@
         ],
         "downstream_effects": [
           "feeds planning, quality, and management performance improvement"
-        ]
-      }
+        ],
+        "action_actors": {
+          "create": [
+            "improvement lead"
+          ],
+          "archive": [
+            "improvement lead"
+          ]
+        }
+      },
+      "action_side_effects_file": "side_effects.json"
     }
   },
   "classification": {
@@ -668,6 +763,9 @@
       "reports": "reports/service.py",
       "integrations": "integrations/service.py"
     },
+    "runtime_contract": {
+      "side_effects_file": "side_effects.json"
+    },
     "action_handlers": {
       "base_dir": "actions",
       "registry": "actions/registry.py",
@@ -685,6 +783,32 @@
       "doc_kind": "event"
     }
   },
+  "testing": {
+    "seeded": true,
+    "api_base_path": "/apis/production_service_operations/continuous_improvement/improvement_results/kaizen_event/",
+    "status_field": "workflow_state",
+    "initial_state": "planned",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "transition_scenarios": [
+      {
+        "action_id": "archive",
+        "source_state": "planned",
+        "target_state": "archived",
+        "disallowed_state": "archived"
+      }
+    ],
+    "related_docs": [
+      "improvement_project",
+      "improvement_result"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ],
+    "action_side_effects_file": "side_effects.json"
+  },
   "runtime": {
     "source_of_truth": "doc_folder",
     "generated_from": [
@@ -692,7 +816,8 @@
       "schema.json",
       "actions.json",
       "settings.json",
-      "logic_seed.json"
+      "logic_seed.json",
+      "side_effects.json"
     ],
     "generator": "plug.apps.doc.file_handler"
   }

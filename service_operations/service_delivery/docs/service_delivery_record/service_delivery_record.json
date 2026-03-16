@@ -56,7 +56,10 @@
         "technician_or_team",
         "completion_summary"
       ],
-      "relations": [],
+      "relations": [
+        "related_service_order",
+        "related_service_feedback"
+      ],
       "amounts": [],
       "dates": [
         "posting_date",
@@ -340,6 +343,54 @@
           "filterable": true,
           "sortable": true
         }
+      },
+      {
+        "field_id": "related_service_order",
+        "label": "Related Service Order",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "service_order",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
+      },
+      {
+        "field_id": "related_service_feedback",
+        "label": "Related Service Feedback",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "service_feedback",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
       }
     ],
     "title_field": "title",
@@ -420,15 +471,42 @@
       {
         "role_id": "System Manager",
         "actions": [
-          "create",
-          "update",
           "view",
           "list",
           "record",
           "review",
-          "assign",
-          "track",
-          "monitor",
+          "confirm",
+          "archive"
+        ]
+      },
+      {
+        "role_id": "service coordinator",
+        "actions": [
+          "view",
+          "list",
+          "record",
+          "review"
+        ]
+      },
+      {
+        "role_id": "assigned technician or team",
+        "actions": [
+          "view",
+          "list"
+        ]
+      },
+      {
+        "role_id": "customer",
+        "actions": [
+          "view",
+          "list"
+        ]
+      },
+      {
+        "role_id": "supervisor",
+        "actions": [
+          "view",
+          "list",
           "confirm",
           "archive"
         ]
@@ -503,7 +581,20 @@
         "show_in_related_panel": true
       }
     ],
-    "lookup_rules": [],
+    "lookup_rules": [
+      {
+        "field_id": "related_service_order",
+        "doc_id": "service_order",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      },
+      {
+        "field_id": "related_service_feedback",
+        "doc_id": "service_feedback",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      }
+    ],
     "fetch_rules": [],
     "reference_map": {
       "primary_reference_field": "reference_no",
@@ -511,7 +602,10 @@
     },
     "relation_rules": {
       "parent_doc": null,
-      "child_docs": [],
+      "child_docs": [
+        "service_order",
+        "service_feedback"
+      ],
       "show_related_panel": true
     },
     "borrowed_fields": [
@@ -564,8 +658,23 @@
           "warehouse operations",
           "quality control",
           "sales forecasting"
-        ]
-      }
+        ],
+        "action_actors": {
+          "record": [
+            "service coordinator"
+          ],
+          "review": [
+            "service coordinator"
+          ],
+          "confirm": [
+            "supervisor"
+          ],
+          "archive": [
+            "supervisor"
+          ]
+        }
+      },
+      "action_side_effects_file": "side_effects.json"
     }
   },
   "classification": {
@@ -641,6 +750,9 @@
       "reports": "reports/service.py",
       "integrations": "integrations/service.py"
     },
+    "runtime_contract": {
+      "side_effects_file": "side_effects.json"
+    },
     "action_handlers": {
       "base_dir": "actions",
       "registry": "actions/registry.py",
@@ -657,6 +769,48 @@
       "doc_kind": "ledger"
     }
   },
+  "testing": {
+    "seeded": true,
+    "api_base_path": "/apis/production_service_operations/service_operations/service_delivery/service_delivery_record/",
+    "status_field": "workflow_state",
+    "initial_state": "draft",
+    "required_fields": [
+      "title",
+      "workflow_state",
+      "posting_date"
+    ],
+    "transition_scenarios": [
+      {
+        "action_id": "confirm",
+        "source_state": "draft",
+        "target_state": "confirmed",
+        "disallowed_state": "archived"
+      },
+      {
+        "action_id": "archive",
+        "source_state": "draft",
+        "target_state": "archived",
+        "disallowed_state": "archived"
+      }
+    ],
+    "related_docs": [
+      "service_order",
+      "service_feedback"
+    ],
+    "downstream_effects": [
+      "service history feeds billing, customer support, quality review, and continuous improvement",
+      "consulting narratives",
+      "backend implementation walkthroughs",
+      "demo scripts",
+      "operational manuals",
+      "financial reporting",
+      "inventory management",
+      "warehouse operations",
+      "quality control",
+      "sales forecasting"
+    ],
+    "action_side_effects_file": "side_effects.json"
+  },
   "runtime": {
     "source_of_truth": "doc_folder",
     "generated_from": [
@@ -664,7 +818,8 @@
       "schema.json",
       "actions.json",
       "settings.json",
-      "logic_seed.json"
+      "logic_seed.json",
+      "side_effects.json"
     ],
     "generator": "plug.apps.doc.file_handler"
   }

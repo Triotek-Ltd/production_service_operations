@@ -391,6 +391,102 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_service_schedule",
+      "label": "Related Service Schedule",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "service_schedule",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_service_delivery_record",
+      "label": "Related Service Delivery Record",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "service_delivery_record",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_service_feedback",
+      "label": "Related Service Feedback",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "service_feedback",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_customer_account",
+      "label": "Related Customer Account",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "customer_account",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -412,7 +508,12 @@
       "service_type",
       "assigned_technician_or_team"
     ],
-    "relations": [],
+    "relations": [
+      "related_service_schedule",
+      "related_service_delivery_record",
+      "related_service_feedback",
+      "related_customer_account"
+    ],
     "amounts": [
       "currency",
       "total_amount"
@@ -544,16 +645,45 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
-        "review",
-        "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "create",
+        "schedule",
+        "start",
+        "complete",
+        "bill",
+        "close",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "service coordinator",
+      "actions": [
+        "view",
+        "list",
+        "create"
+      ]
+    },
+    {
+      "role_id": "assigned technician or team",
+      "actions": [
+        "view",
+        "list"
+      ]
+    },
+    {
+      "role_id": "customer",
+      "actions": [
+        "view",
+        "list"
+      ]
+    },
+    {
+      "role_id": "supervisor",
+      "actions": [
+        "view",
+        "list",
+        "close",
         "archive"
       ]
     }

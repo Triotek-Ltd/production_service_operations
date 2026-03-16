@@ -72,7 +72,11 @@
       "total_amount": "total_amount",
       "requested_date": "schedule_marker",
       "planned_date": "schedule_marker",
-      "service_status": "status_flag"
+      "service_status": "status_flag",
+      "related_service_schedule": "relation_collection",
+      "related_service_delivery_record": "relation_collection",
+      "related_service_feedback": "relation_collection",
+      "related_customer_account": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -152,8 +156,32 @@
       "warehouse operations",
       "quality control",
       "sales forecasting"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "service coordinator"
+      ],
+      "close": [
+        "supervisor"
+      ],
+      "archive": [
+        "supervisor"
+      ]
+    }
   },
+  "downstream_effects": [
+    "service history feeds billing, customer support, quality review, and continuous improvement",
+    "consulting narratives",
+    "backend implementation walkthroughs",
+    "demo scripts",
+    "operational manuals",
+    "financial reporting",
+    "inventory management",
+    "warehouse operations",
+    "quality control",
+    "sales forecasting"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "service_schedule",
     "service_delivery_record",

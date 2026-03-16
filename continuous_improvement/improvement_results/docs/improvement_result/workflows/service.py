@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'record': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'validate': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Validate and publish the improvement result.'], 'primary_actions': ['record', 'verify', 'publish', 'close'], 'primary_transitions': ['improvement_result: draft -> verified -> published -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement']}
+WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Validate and publish the improvement result.'], 'primary_actions': ['record', 'verify', 'publish', 'close'], 'primary_transitions': ['improvement_result: draft -> verified -> published -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'record': ['improvement lead'], 'review': ['sponsor'], 'archive': ['improvement lead']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

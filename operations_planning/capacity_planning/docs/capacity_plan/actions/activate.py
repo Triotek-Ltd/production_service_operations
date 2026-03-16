@@ -8,7 +8,7 @@ ACTION_ID = "activate"
 ACTION_RULE = {'allowed_in_states': ['draft'], 'transitions_to': 'active'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Validate capacity and constraints.'], 'primary_actions': ['create', 'review', 'adjust'], 'primary_transitions': ['capacity_plan: draft -> reviewed -> adjusted'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning']}
+WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Validate capacity and constraints.'], 'primary_actions': ['create', 'review', 'adjust'], 'primary_transitions': ['capacity_plan: draft -> reviewed -> adjusted'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'review': ['operations lead'], 'approve': ['operations lead'], 'activate': ['planner'], 'archive': ['planner']}}
 
 def handle_activate(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

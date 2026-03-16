@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_work_instruction",
+      "doc_id": "work_instruction",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_process_run",
+      "doc_id": "process_run",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_quality_standard",
+      "doc_id": "quality_standard",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "work_instruction",
+      "process_run",
+      "quality_standard"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [],
@@ -76,7 +99,28 @@
       ],
       "downstream_effects": [
         "supports quality control, improvement, and operational consistency"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "process owner"
+        ],
+        "update": [
+          "process owner"
+        ],
+        "review": [
+          "operator"
+        ],
+        "approve": [
+          "operator"
+        ],
+        "publish": [
+          "process owner"
+        ],
+        "archive": [
+          "process owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

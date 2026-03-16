@@ -69,7 +69,10 @@
         "severity",
         "disposition"
       ],
-      "relations": [],
+      "relations": [
+        "related_inspection_record",
+        "related_corrective_action"
+      ],
       "amounts": [],
       "dates": [],
       "parties": [],
@@ -336,6 +339,54 @@
           "filterable": true,
           "sortable": true
         }
+      },
+      {
+        "field_id": "related_inspection_record",
+        "label": "Related Inspection Record",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "inspection_record",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
+      },
+      {
+        "field_id": "related_corrective_action",
+        "label": "Related Corrective Action",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "corrective_action",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
       }
     ],
     "title_field": "title",
@@ -441,17 +492,46 @@
       {
         "role_id": "System Manager",
         "actions": [
-          "create",
-          "update",
           "view",
           "list",
-          "record",
+          "create",
+          "contain",
           "review",
-          "assign",
-          "track",
-          "monitor",
-          "confirm",
+          "disposition",
+          "close",
           "archive"
+        ]
+      },
+      {
+        "role_id": "inspector",
+        "actions": [
+          "view",
+          "list",
+          "create"
+        ]
+      },
+      {
+        "role_id": "quality lead",
+        "actions": [
+          "view",
+          "list",
+          "review"
+        ]
+      },
+      {
+        "role_id": "process owner",
+        "actions": [
+          "view",
+          "list",
+          "close",
+          "archive"
+        ]
+      },
+      {
+        "role_id": "corrective-action owner",
+        "actions": [
+          "view",
+          "list"
         ]
       }
     ],
@@ -524,7 +604,20 @@
         "show_in_related_panel": true
       }
     ],
-    "lookup_rules": [],
+    "lookup_rules": [
+      {
+        "field_id": "related_inspection_record",
+        "doc_id": "inspection_record",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      },
+      {
+        "field_id": "related_corrective_action",
+        "doc_id": "corrective_action",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      }
+    ],
     "fetch_rules": [],
     "reference_map": {
       "primary_reference_field": "reference_no",
@@ -532,7 +625,10 @@
     },
     "relation_rules": {
       "parent_doc": null,
-      "child_docs": [],
+      "child_docs": [
+        "inspection_record",
+        "corrective_action"
+      ],
       "show_related_panel": true
     },
     "borrowed_fields": [
@@ -581,8 +677,23 @@
         ],
         "downstream_effects": [
           "feeds process improvement, supplier review, service recovery, and audit evidence"
-        ]
-      }
+        ],
+        "action_actors": {
+          "create": [
+            "inspector"
+          ],
+          "review": [
+            "quality lead"
+          ],
+          "close": [
+            "process owner"
+          ],
+          "archive": [
+            "process owner"
+          ]
+        }
+      },
+      "action_side_effects_file": "side_effects.json"
     }
   },
   "classification": {
@@ -658,6 +769,9 @@
       "reports": "reports/service.py",
       "integrations": "integrations/service.py"
     },
+    "runtime_contract": {
+      "side_effects_file": "side_effects.json"
+    },
     "action_handlers": {
       "base_dir": "actions",
       "registry": "actions/registry.py",
@@ -676,6 +790,44 @@
       "doc_kind": "workflow_case"
     }
   },
+  "testing": {
+    "seeded": true,
+    "api_base_path": "/apis/production_service_operations/quality_control/quality_resolution/nonconformance_case/",
+    "status_field": "workflow_state",
+    "initial_state": "opened",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "transition_scenarios": [
+      {
+        "action_id": "review",
+        "source_state": "opened",
+        "target_state": "in_review",
+        "disallowed_state": "closed"
+      },
+      {
+        "action_id": "close",
+        "source_state": "opened",
+        "target_state": "closed",
+        "disallowed_state": "closed"
+      },
+      {
+        "action_id": "archive",
+        "source_state": "opened",
+        "target_state": "archived",
+        "disallowed_state": "closed"
+      }
+    ],
+    "related_docs": [
+      "inspection_record",
+      "corrective_action"
+    ],
+    "downstream_effects": [
+      "feeds process improvement, supplier review, service recovery, and audit evidence"
+    ],
+    "action_side_effects_file": "side_effects.json"
+  },
   "runtime": {
     "source_of_truth": "doc_folder",
     "generated_from": [
@@ -683,7 +835,8 @@
       "schema.json",
       "actions.json",
       "settings.json",
-      "logic_seed.json"
+      "logic_seed.json",
+      "side_effects.json"
     ],
     "generator": "plug.apps.doc.file_handler"
   }

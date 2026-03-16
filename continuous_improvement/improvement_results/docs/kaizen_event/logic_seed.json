@@ -57,7 +57,9 @@
       "workflow_state": "lifecycle_state",
       "start_at": "event_start",
       "end_at": "event_end",
-      "facilitator": "actor_reference"
+      "facilitator": "actor_reference",
+      "related_improvement_project": "relation_collection",
+      "related_improvement_result": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -112,8 +114,20 @@
     ],
     "downstream_effects": [
       "feeds planning, quality, and management performance improvement"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "improvement lead"
+      ],
+      "archive": [
+        "improvement lead"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds planning, quality, and management performance improvement"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "improvement_project",
     "improvement_result"

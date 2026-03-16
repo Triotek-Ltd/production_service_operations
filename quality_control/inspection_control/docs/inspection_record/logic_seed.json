@@ -68,7 +68,13 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "inspection_date": "schedule_marker"
+      "inspection_date": "schedule_marker",
+      "related_quality_standard": "relation_collection",
+      "related_nonconformance_case": "relation_collection",
+      "related_corrective_action": "relation_collection",
+      "related_goods_receipt": "relation_collection",
+      "related_process_run": "relation_collection",
+      "related_service_order": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -136,8 +142,29 @@
     ],
     "downstream_effects": [
       "feeds process improvement, supplier review, service recovery, and audit evidence"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "inspector"
+      ],
+      "review": [
+        "quality lead"
+      ],
+      "reject": [
+        "quality lead"
+      ],
+      "close": [
+        "process owner"
+      ],
+      "archive": [
+        "process owner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds process improvement, supplier review, service recovery, and audit evidence"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "quality_standard",
     "nonconformance_case",

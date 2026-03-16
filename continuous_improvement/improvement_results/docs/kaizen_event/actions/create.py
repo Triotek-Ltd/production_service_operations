@@ -8,7 +8,7 @@ ACTION_ID = "create"
 ACTION_RULE = {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Execute kaizen or focused improvement events.'], 'primary_actions': ['create', 'run', 'close'], 'primary_transitions': ['kaizen_event: planned -> active -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement']}
+WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Execute kaizen or focused improvement events.'], 'primary_actions': ['create', 'run', 'close'], 'primary_transitions': ['kaizen_event: planned -> active -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'archive': ['improvement lead']}}
 
 def handle_create(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

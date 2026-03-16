@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_nonconformance_case",
+      "doc_id": "nonconformance_case",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_inspection_record",
+      "doc_id": "inspection_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_improvement_project",
+      "doc_id": "improvement_project",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "nonconformance_case",
+      "inspection_record",
+      "improvement_project"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -82,7 +105,28 @@
       ],
       "downstream_effects": [
         "feeds process improvement, supplier review, service recovery, and audit evidence"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "inspector"
+        ],
+        "assign": [
+          "inspector"
+        ],
+        "execute": [
+          "corrective-action owner"
+        ],
+        "verify": [
+          "quality lead"
+        ],
+        "close": [
+          "process owner"
+        ],
+        "archive": [
+          "process owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

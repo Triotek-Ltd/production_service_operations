@@ -8,7 +8,7 @@ ACTION_ID = "review"
 ACTION_RULE = {'allowed_in_states': ['draft', 'reviewed', 'approved', 'released'], 'transitions_to': 'reviewed'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Create the production or service plan.'], 'primary_actions': ['create', 'review'], 'primary_transitions': ['production_plan: draft -> reviewed'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning']}
+WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Create the production or service plan.'], 'primary_actions': ['create', 'review'], 'primary_transitions': ['production_plan: draft -> reviewed'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'review': ['operations lead'], 'approve': ['operations lead'], 'close': ['planner'], 'archive': ['planner']}}
 
 def handle_review(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_inspection_record",
+      "doc_id": "inspection_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_process_definition",
+      "doc_id": "process_definition",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_stock_item",
+      "doc_id": "stock_item",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "inspection_record",
+      "process_definition",
+      "stock_item"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -79,7 +102,25 @@
       ],
       "downstream_effects": [
         "feeds process improvement, supplier review, service recovery, and audit evidence"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "inspector"
+        ],
+        "update": [
+          "inspector"
+        ],
+        "review": [
+          "quality lead"
+        ],
+        "approve": [
+          "quality lead"
+        ],
+        "archive": [
+          "process owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

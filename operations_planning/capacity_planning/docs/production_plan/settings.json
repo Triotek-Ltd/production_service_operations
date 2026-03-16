@@ -40,7 +40,38 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_capacity_plan",
+      "doc_id": "capacity_plan",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_work_schedule",
+      "doc_id": "work_schedule",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_demand_plan",
+      "doc_id": "demand_plan",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_process_run",
+      "doc_id": "process_run",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_service_order",
+      "doc_id": "service_order",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -48,7 +79,13 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "capacity_plan",
+      "work_schedule",
+      "demand_plan",
+      "process_run",
+      "service_order"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -90,7 +127,25 @@
       ],
       "downstream_effects": [
         "feeds process execution, service scheduling, and procurement planning"
-      ]
-    }
+      ],
+      "action_actors": {
+        "create": [
+          "planner"
+        ],
+        "review": [
+          "operations lead"
+        ],
+        "approve": [
+          "operations lead"
+        ],
+        "close": [
+          "planner"
+        ],
+        "archive": [
+          "planner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

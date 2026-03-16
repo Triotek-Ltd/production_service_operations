@@ -57,7 +57,9 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "posting_date": "posting_date",
-      "delivered_date": "schedule_marker"
+      "delivered_date": "schedule_marker",
+      "related_service_order": "relation_collection",
+      "related_service_feedback": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -121,8 +123,35 @@
       "warehouse operations",
       "quality control",
       "sales forecasting"
-    ]
+    ],
+    "action_actors": {
+      "record": [
+        "service coordinator"
+      ],
+      "review": [
+        "service coordinator"
+      ],
+      "confirm": [
+        "supervisor"
+      ],
+      "archive": [
+        "supervisor"
+      ]
+    }
   },
+  "downstream_effects": [
+    "service history feeds billing, customer support, quality review, and continuous improvement",
+    "consulting narratives",
+    "backend implementation walkthroughs",
+    "demo scripts",
+    "operational manuals",
+    "financial reporting",
+    "inventory management",
+    "warehouse operations",
+    "quality control",
+    "sales forecasting"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "service_order",
     "service_feedback"

@@ -263,6 +263,78 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_nonconformance_case",
+      "label": "Related Nonconformance Case",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "nonconformance_case",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_inspection_record",
+      "label": "Related Inspection Record",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "inspection_record",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_improvement_project",
+      "label": "Related Improvement Project",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "improvement_project",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -286,7 +358,11 @@
       "root_cause_summary",
       "verification_result"
     ],
-    "relations": [],
+    "relations": [
+      "related_nonconformance_case",
+      "related_inspection_record",
+      "related_improvement_project"
+    ],
     "amounts": [],
     "dates": [
       "due_date"
@@ -392,17 +468,48 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
-        "review",
+        "create",
         "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "execute",
+        "verify",
+        "close",
         "archive"
+      ]
+    },
+    {
+      "role_id": "inspector",
+      "actions": [
+        "view",
+        "list",
+        "create",
+        "assign"
+      ]
+    },
+    {
+      "role_id": "quality lead",
+      "actions": [
+        "view",
+        "list",
+        "verify"
+      ]
+    },
+    {
+      "role_id": "process owner",
+      "actions": [
+        "view",
+        "list",
+        "close",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "corrective-action owner",
+      "actions": [
+        "view",
+        "list",
+        "execute"
       ]
     }
   ],

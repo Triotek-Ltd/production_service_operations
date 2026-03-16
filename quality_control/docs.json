@@ -1,8 +1,8 @@
 {
   "docs": [
-    "inspection_record",
-    "quality_standard",
     "corrective_action",
-    "nonconformance_case"
+    "inspection_record",
+    "nonconformance_case",
+    "quality_standard"
   ]
 }

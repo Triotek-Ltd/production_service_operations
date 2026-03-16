@@ -61,7 +61,12 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "owner": "actor_reference"
+      "owner": "actor_reference",
+      "related_improvement_idea": "relation_collection",
+      "related_kaizen_event": "relation_collection",
+      "related_improvement_result": "relation_collection",
+      "related_bottleneck_issue": "relation_collection",
+      "related_corrective_action": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -120,8 +125,32 @@
     ],
     "downstream_effects": [
       "feeds planning, quality, and management performance improvement"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "improvement lead"
+      ],
+      "assign": [
+        "improvement lead"
+      ],
+      "activate": [
+        "improvement lead"
+      ],
+      "track": [
+        "improvement lead"
+      ],
+      "close": [
+        "improvement lead"
+      ],
+      "archive": [
+        "improvement lead"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds planning, quality, and management performance improvement"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "improvement_idea",
     "kaizen_event",

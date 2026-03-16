@@ -1,8 +1,8 @@
 {
   "docs": [
-    "process_definition",
-    "work_instruction",
     "bottleneck_issue",
-    "process_run"
+    "process_definition",
+    "process_run",
+    "work_instruction"
   ]
 }

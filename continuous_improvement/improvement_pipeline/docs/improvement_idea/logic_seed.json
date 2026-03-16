@@ -62,7 +62,10 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "triage_status": "status_flag"
+      "triage_status": "status_flag",
+      "related_improvement_project": "relation_collection",
+      "related_kaizen_event": "relation_collection",
+      "related_improvement_result": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -122,8 +125,32 @@
     ],
     "downstream_effects": [
       "feeds planning, quality, and management performance improvement"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "improvement lead"
+      ],
+      "review": [
+        "sponsor"
+      ],
+      "approve": [
+        "sponsor"
+      ],
+      "reject": [
+        "sponsor"
+      ],
+      "close": [
+        "improvement lead"
+      ],
+      "archive": [
+        "improvement lead"
+      ]
+    }
   },
+  "downstream_effects": [
+    "feeds planning, quality, and management performance improvement"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "improvement_project",
     "kaizen_event",

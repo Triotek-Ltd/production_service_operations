@@ -8,7 +8,7 @@ ACTION_ID = "review"
 ACTION_RULE = {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'in_review'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence']}
+WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence'], 'action_actors': {'create': ['inspector'], 'review': ['quality lead'], 'close': ['process owner'], 'archive': ['process owner']}}
 
 def handle_review(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

@@ -64,7 +64,10 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "issue_start_time": "schedule_marker",
-      "owner": "actor_reference"
+      "owner": "actor_reference",
+      "related_process_run": "relation_collection",
+      "related_capacity_plan": "relation_collection",
+      "related_improvement_project": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -129,8 +132,26 @@
     ],
     "downstream_effects": [
       "supports quality control, improvement, and operational consistency"
-    ]
+    ],
+    "action_actors": {
+      "create": [
+        "process owner"
+      ],
+      "assign": [
+        "process owner"
+      ],
+      "close": [
+        "process owner"
+      ],
+      "archive": [
+        "process owner"
+      ]
+    }
   },
+  "downstream_effects": [
+    "supports quality control, improvement, and operational consistency"
+  ],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "process_run",
     "capacity_plan",
