@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 
 DOC_ID = "nonconformance_case"
 ALLOWED_ACTIONS = ['create', 'contain', 'review', 'disposition', 'close', 'archive']
-ACTION_RULES = {'create': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'contain': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'review': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'in_review'}, 'disposition': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'close': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'contain': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'review': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'in_review'}, 'disposition': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'close': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 

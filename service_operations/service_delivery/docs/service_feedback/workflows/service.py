@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "service_feedback"
 ARCHETYPE = "transaction"
 INITIAL_STATE = 'open'
 STATES = ['open', 'received', 'reviewed', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'capture': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': None}, 'review': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'reviewed'}, 'escalate': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'capture': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': None}, 'review': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'reviewed'}, 'escalate': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'received', 'reviewed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'receive a service request, schedule resources, deliver the service, confirm completion, and collect service feedback', 'actors': ['service coordinator', 'assigned technician or team', 'customer', 'supervisor'], 'start_condition': 'a customer service request or order is received', 'ordered_steps': ['Capture service feedback.'], 'primary_actions': ['capture', 'review', 'escalate', 'close'], 'primary_transitions': ['service_feedback: opened -> reviewed -> closed'], 'downstream_effects': ['service history feeds billing, customer support, quality review, and continuous improvement', 'consulting narratives', 'backend implementation walkthroughs', 'demo scripts', 'operational manuals', 'financial reporting', 'inventory management', 'warehouse operations', 'quality control', 'sales forecasting'], 'action_actors': {'review': ['service coordinator'], 'close': ['supervisor'], 'archive': ['supervisor']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

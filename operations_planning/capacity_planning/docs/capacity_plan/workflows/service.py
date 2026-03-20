@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "capacity_plan"
 ARCHETYPE = "transaction"
 INITIAL_STATE = 'draft'
 STATES = ['draft', 'approved', 'active', 'archived']
 TERMINAL_STATES = ['archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'approved'}, 'activate': {'allowed_in_states': ['draft'], 'transitions_to': 'active'}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'approved'}, 'activate': {'allowed_in_states': ['draft'], 'transitions_to': 'active'}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Validate capacity and constraints.'], 'primary_actions': ['create', 'review', 'adjust'], 'primary_transitions': ['capacity_plan: draft -> reviewed -> adjusted'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'review': ['operations lead'], 'approve': ['operations lead'], 'activate': ['planner'], 'archive': ['planner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

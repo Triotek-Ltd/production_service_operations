@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 
 DOC_ID = "bottleneck_issue"
 ALLOWED_ACTIONS = ['create', 'assign', 'investigate', 'mitigate', 'escalate', 'close', 'archive']
-ACTION_RULES = {'create': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'investigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'mitigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'escalate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'escalated'}, 'close': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'investigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'mitigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'escalate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'escalated'}, 'close': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 

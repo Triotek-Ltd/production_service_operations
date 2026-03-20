@@ -4,5 +4,747 @@
   "app_id": "production_service_operations",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Quality Control KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "quality_control",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Quality Control summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "quality_control",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Quality Control charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "quality_control",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "quality_control_trend_line",
+            "label": "Quality Control trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "quality_control_volume_column",
+            "label": "Quality Control volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "quality_control_distribution_donut",
+            "label": "Quality Control distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "inspection_record_trend_line",
+            "label": "Inspection Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "inspection_record_volume_column",
+            "label": "Inspection Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "inspection_record_distribution_donut",
+            "label": "Inspection Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "quality_standard_trend_line",
+            "label": "Quality Standard trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "quality_standard_volume_column",
+            "label": "Quality Standard volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "quality_standard_distribution_donut",
+            "label": "Quality Standard distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "corrective_action_trend_line",
+            "label": "Corrective Action trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "corrective_action_volume_column",
+            "label": "Corrective Action volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "corrective_action_distribution_donut",
+            "label": "Corrective Action distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "nonconformance_case_trend_line",
+            "label": "Nonconformance Case trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "nonconformance_case_volume_column",
+            "label": "Nonconformance Case volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "nonconformance_case_distribution_donut",
+            "label": "Nonconformance Case distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Quality Control reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "quality_control",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "quality_control",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "quality_control",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "quality_control",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "quality_control",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Quality Control Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Quality Control Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Inspection Record Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Inspection Record Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "quality_control_trend_line",
+        "label": "Quality Control trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "quality_control_volume_column",
+        "label": "Quality Control volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "quality_control_distribution_donut",
+        "label": "Quality Control distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "inspection_record_trend_line",
+        "label": "Inspection Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "inspection_record_volume_column",
+        "label": "Inspection Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "inspection_record_distribution_donut",
+        "label": "Inspection Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "quality_standard_trend_line",
+        "label": "Quality Standard trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "quality_standard_volume_column",
+        "label": "Quality Standard volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "quality_standard_distribution_donut",
+        "label": "Quality Standard distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "corrective_action_trend_line",
+        "label": "Corrective Action trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "corrective_action_volume_column",
+        "label": "Corrective Action volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "corrective_action_distribution_donut",
+        "label": "Corrective Action distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "nonconformance_case_trend_line",
+        "label": "Nonconformance Case trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "nonconformance_case_volume_column",
+        "label": "Nonconformance Case volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "nonconformance_case_distribution_donut",
+        "label": "Nonconformance Case distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "inspection_record",
+        "title": "Inspection Record",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "quality_standard",
+        "title": "Quality Standard",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "corrective_action",
+        "title": "Corrective Action",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "nonconformance_case",
+        "title": "Nonconformance Case",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "quality_standard",
+      "nonconformance_case",
+      "corrective_action",
+      "goods_receipt",
+      "process_run",
+      "service_order",
+      "inspection_record",
+      "process_definition",
+      "stock_item",
+      "improvement_project"
+    ],
+    "upstream_docs": [
+      "quality_standard",
+      "nonconformance_case",
+      "corrective_action",
+      "goods_receipt",
+      "process_run",
+      "service_order",
+      "inspection_record",
+      "process_definition",
+      "stock_item",
+      "improvement_project"
+    ],
+    "downstream_docs": [
+      "nonconformance_case",
+      "inspection_record"
+    ],
+    "actors": [
+      "inspector",
+      "quality lead",
+      "process owner",
+      "corrective-action owner"
+    ],
+    "downstream_effects": [
+      "feeds process improvement, supplier review, service recovery, and audit evidence"
+    ],
+    "emits_records": [
+      {
+        "action_id": "close",
+        "target_doc": "nonconformance_case",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "inspection_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "assign",
+        "target_doc": "nonconformance_case",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "quality_standard",
+      "nonconformance_case",
+      "corrective_action",
+      "goods_receipt",
+      "process_run",
+      "service_order",
+      "inspection_record",
+      "process_definition",
+      "stock_item",
+      "improvement_project"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "quality_standard",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "nonconformance_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "corrective_action",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "goods_receipt",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "process_run",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "service_order",
+        "relation": "references"
+      },
+      {
+        "source_doc": "inspection_record",
+        "target_doc": "nonconformance_case",
+        "relation": "create_record",
+        "action_id": "close"
+      },
+      {
+        "source_doc": "quality_standard",
+        "target_doc": "inspection_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "quality_standard",
+        "target_doc": "process_definition",
+        "relation": "references"
+      },
+      {
+        "source_doc": "quality_standard",
+        "target_doc": "stock_item",
+        "relation": "references"
+      },
+      {
+        "source_doc": "quality_standard",
+        "target_doc": "inspection_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "corrective_action",
+        "target_doc": "nonconformance_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "corrective_action",
+        "target_doc": "inspection_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "corrective_action",
+        "target_doc": "improvement_project",
+        "relation": "references"
+      },
+      {
+        "source_doc": "corrective_action",
+        "target_doc": "nonconformance_case",
+        "relation": "create_record",
+        "action_id": "close"
+      },
+      {
+        "source_doc": "corrective_action",
+        "target_doc": "nonconformance_case",
+        "relation": "create_record",
+        "action_id": "assign"
+      },
+      {
+        "source_doc": "nonconformance_case",
+        "target_doc": "inspection_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "nonconformance_case",
+        "target_doc": "corrective_action",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "quality_standard",
+          "kind": "doc"
+        },
+        {
+          "id": "nonconformance_case",
+          "kind": "doc"
+        },
+        {
+          "id": "corrective_action",
+          "kind": "doc"
+        },
+        {
+          "id": "goods_receipt",
+          "kind": "doc"
+        },
+        {
+          "id": "process_run",
+          "kind": "doc"
+        },
+        {
+          "id": "service_order",
+          "kind": "doc"
+        },
+        {
+          "id": "inspection_record",
+          "kind": "doc"
+        },
+        {
+          "id": "process_definition",
+          "kind": "doc"
+        },
+        {
+          "id": "stock_item",
+          "kind": "doc"
+        },
+        {
+          "id": "improvement_project",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "quality_standard",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "nonconformance_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "corrective_action",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "goods_receipt",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "process_run",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "service_order",
+          "relation": "references"
+        },
+        {
+          "source_doc": "inspection_record",
+          "target_doc": "nonconformance_case",
+          "relation": "create_record",
+          "action_id": "close"
+        },
+        {
+          "source_doc": "quality_standard",
+          "target_doc": "inspection_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "quality_standard",
+          "target_doc": "process_definition",
+          "relation": "references"
+        },
+        {
+          "source_doc": "quality_standard",
+          "target_doc": "stock_item",
+          "relation": "references"
+        },
+        {
+          "source_doc": "quality_standard",
+          "target_doc": "inspection_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "corrective_action",
+          "target_doc": "nonconformance_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "corrective_action",
+          "target_doc": "inspection_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "corrective_action",
+          "target_doc": "improvement_project",
+          "relation": "references"
+        },
+        {
+          "source_doc": "corrective_action",
+          "target_doc": "nonconformance_case",
+          "relation": "create_record",
+          "action_id": "close"
+        },
+        {
+          "source_doc": "corrective_action",
+          "target_doc": "nonconformance_case",
+          "relation": "create_record",
+          "action_id": "assign"
+        },
+        {
+          "source_doc": "nonconformance_case",
+          "target_doc": "inspection_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "nonconformance_case",
+          "target_doc": "corrective_action",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

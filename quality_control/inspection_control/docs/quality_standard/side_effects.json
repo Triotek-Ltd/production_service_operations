@@ -29,6 +29,18 @@
       "fields": {
         "workflow_state": "approved"
       }
+    },
+    {
+      "type": "create_record",
+      "target_doc": "inspection_record",
+      "values": {
+        "title": {
+          "$template": "Inspection Record for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "INSPECTION_RECORD-{reference_no|id}"
+        }
+      }
     }
   ],
   "archive": [

@@ -4,5 +4,704 @@
   "app_id": "production_service_operations",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Service Operations KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "service_operations",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Service Operations summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "service_operations",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Service Operations charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "service_operations",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "service_operations_trend_line",
+            "label": "Service Operations trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "service_operations_volume_column",
+            "label": "Service Operations volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "service_operations_distribution_donut",
+            "label": "Service Operations distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "service_delivery_record_trend_line",
+            "label": "Service Delivery Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "service_delivery_record_volume_column",
+            "label": "Service Delivery Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "service_delivery_record_distribution_donut",
+            "label": "Service Delivery Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "service_feedback_trend_line",
+            "label": "Service Feedback trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "service_feedback_volume_column",
+            "label": "Service Feedback volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "service_feedback_distribution_donut",
+            "label": "Service Feedback distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "service_order_trend_line",
+            "label": "Service Order trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "service_order_volume_column",
+            "label": "Service Order volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "service_order_distribution_donut",
+            "label": "Service Order distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "service_schedule_trend_line",
+            "label": "Service Schedule trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "service_schedule_volume_column",
+            "label": "Service Schedule volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "service_schedule_distribution_donut",
+            "label": "Service Schedule distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Service Operations reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "service_operations",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "service_operations",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "service_operations",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "service_operations",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "service_operations",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Service Operations Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Service Operations Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Service Delivery Record Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Service Delivery Record Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "service_operations_trend_line",
+        "label": "Service Operations trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "service_operations_volume_column",
+        "label": "Service Operations volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "service_operations_distribution_donut",
+        "label": "Service Operations distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "service_delivery_record_trend_line",
+        "label": "Service Delivery Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "service_delivery_record_volume_column",
+        "label": "Service Delivery Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "service_delivery_record_distribution_donut",
+        "label": "Service Delivery Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "service_feedback_trend_line",
+        "label": "Service Feedback trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "service_feedback_volume_column",
+        "label": "Service Feedback volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "service_feedback_distribution_donut",
+        "label": "Service Feedback distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "service_order_trend_line",
+        "label": "Service Order trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "service_order_volume_column",
+        "label": "Service Order volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "service_order_distribution_donut",
+        "label": "Service Order distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "service_schedule_trend_line",
+        "label": "Service Schedule trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "service_schedule_volume_column",
+        "label": "Service Schedule volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "service_schedule_distribution_donut",
+        "label": "Service Schedule distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "service_delivery_record",
+        "title": "Service Delivery Record",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "service_feedback",
+        "title": "Service Feedback",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "service_order",
+        "title": "Service Order",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "service_schedule",
+        "title": "Service Schedule",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "service_order",
+      "service_feedback",
+      "service_delivery_record",
+      "service_case",
+      "service_schedule",
+      "customer_account",
+      "work_schedule"
+    ],
+    "upstream_docs": [
+      "service_order",
+      "service_feedback",
+      "service_delivery_record",
+      "service_case",
+      "service_schedule",
+      "customer_account",
+      "work_schedule"
+    ],
+    "downstream_docs": [
+      "service_case",
+      "service_schedule",
+      "service_delivery_record"
+    ],
+    "actors": [
+      "service coordinator",
+      "assigned technician or team",
+      "customer",
+      "supervisor"
+    ],
+    "downstream_effects": [
+      "service history feeds billing, customer support, quality review, and continuous improvement",
+      "consulting narratives",
+      "backend implementation walkthroughs",
+      "demo scripts",
+      "operational manuals",
+      "financial reporting",
+      "inventory management",
+      "warehouse operations",
+      "quality control",
+      "sales forecasting"
+    ],
+    "emits_records": [
+      {
+        "action_id": "close",
+        "target_doc": "service_case",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "schedule",
+        "target_doc": "service_schedule",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "dispatch",
+        "target_doc": "service_delivery_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "service_order",
+      "service_feedback",
+      "service_delivery_record",
+      "service_case",
+      "service_schedule",
+      "customer_account",
+      "work_schedule"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "service_delivery_record",
+        "target_doc": "service_order",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_delivery_record",
+        "target_doc": "service_feedback",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_feedback",
+        "target_doc": "service_order",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_feedback",
+        "target_doc": "service_delivery_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_feedback",
+        "target_doc": "service_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_feedback",
+        "target_doc": "service_case",
+        "relation": "create_record",
+        "action_id": "close"
+      },
+      {
+        "source_doc": "service_order",
+        "target_doc": "service_schedule",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_order",
+        "target_doc": "service_delivery_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_order",
+        "target_doc": "service_feedback",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_order",
+        "target_doc": "customer_account",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_order",
+        "target_doc": "service_schedule",
+        "relation": "create_record",
+        "action_id": "schedule"
+      },
+      {
+        "source_doc": "service_schedule",
+        "target_doc": "service_order",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_schedule",
+        "target_doc": "work_schedule",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_schedule",
+        "target_doc": "service_delivery_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "service_schedule",
+        "target_doc": "service_delivery_record",
+        "relation": "create_record",
+        "action_id": "dispatch"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "service_order",
+          "kind": "doc"
+        },
+        {
+          "id": "service_feedback",
+          "kind": "doc"
+        },
+        {
+          "id": "service_delivery_record",
+          "kind": "doc"
+        },
+        {
+          "id": "service_case",
+          "kind": "doc"
+        },
+        {
+          "id": "service_schedule",
+          "kind": "doc"
+        },
+        {
+          "id": "customer_account",
+          "kind": "doc"
+        },
+        {
+          "id": "work_schedule",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "service_delivery_record",
+          "target_doc": "service_order",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_delivery_record",
+          "target_doc": "service_feedback",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_feedback",
+          "target_doc": "service_order",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_feedback",
+          "target_doc": "service_delivery_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_feedback",
+          "target_doc": "service_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_feedback",
+          "target_doc": "service_case",
+          "relation": "create_record",
+          "action_id": "close"
+        },
+        {
+          "source_doc": "service_order",
+          "target_doc": "service_schedule",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_order",
+          "target_doc": "service_delivery_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_order",
+          "target_doc": "service_feedback",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_order",
+          "target_doc": "customer_account",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_order",
+          "target_doc": "service_schedule",
+          "relation": "create_record",
+          "action_id": "schedule"
+        },
+        {
+          "source_doc": "service_schedule",
+          "target_doc": "service_order",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_schedule",
+          "target_doc": "work_schedule",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_schedule",
+          "target_doc": "service_delivery_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "service_schedule",
+          "target_doc": "service_delivery_record",
+          "relation": "create_record",
+          "action_id": "dispatch"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

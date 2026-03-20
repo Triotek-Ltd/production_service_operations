@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "process_definition"
 ARCHETYPE = "configuration"
 INITIAL_STATE = 'draft'
 STATES = ['draft', 'approved', 'active', 'superseded', 'archived']
 TERMINAL_STATES = ['archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'update': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': 'approved'}, 'publish': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'update': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': 'approved'}, 'publish': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active', 'superseded'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Publish or revise the process definition.'], 'primary_actions': ['create', 'review', 'approve', 'publish'], 'primary_transitions': ['process_definition: draft -> approved -> active'], 'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'action_actors': {'create': ['process owner'], 'update': ['process owner'], 'review': ['operator'], 'approve': ['operator'], 'publish': ['process owner'], 'archive': ['process owner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

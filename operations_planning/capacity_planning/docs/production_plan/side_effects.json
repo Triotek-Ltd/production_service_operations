@@ -21,6 +21,28 @@
       "fields": {
         "workflow_state": "approved"
       }
+    },
+    {
+      "type": "create_record",
+      "target_doc": "capacity_plan",
+      "values": {
+        "title": {
+          "$template": "Capacity Plan for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "CAPACITY_PLAN-{reference_no|id}"
+        },
+        "source_reference": {
+          "$from": [
+            "reference_no",
+            "id"
+          ]
+        },
+        "source_doc_id": {
+          "$template": "{id}"
+        },
+        "approval_status": "approved"
+      }
     }
   ],
   "close": [

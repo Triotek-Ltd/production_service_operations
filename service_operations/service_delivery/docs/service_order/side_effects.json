@@ -22,5 +22,19 @@
         "workflow_state": "archived"
       }
     }
+  ],
+  "schedule": [
+    {
+      "type": "create_record",
+      "target_doc": "service_schedule",
+      "values": {
+        "title": {
+          "$template": "Service Schedule for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "SERVICE_SCHEDULE-{reference_no|id}"
+        }
+      }
+    }
   ]
 }

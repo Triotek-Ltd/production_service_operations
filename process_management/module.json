@@ -4,5 +4,645 @@
   "app_id": "production_service_operations",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Process Management KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "process_management",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Process Management summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "process_management",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Process Management charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "process_management",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "process_management_trend_line",
+            "label": "Process Management trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "process_management_volume_column",
+            "label": "Process Management volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "process_management_distribution_donut",
+            "label": "Process Management distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "process_definition_trend_line",
+            "label": "Process Definition trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "process_definition_volume_column",
+            "label": "Process Definition volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "process_definition_distribution_donut",
+            "label": "Process Definition distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "work_instruction_trend_line",
+            "label": "Work Instruction trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "work_instruction_volume_column",
+            "label": "Work Instruction volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "work_instruction_distribution_donut",
+            "label": "Work Instruction distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "bottleneck_issue_trend_line",
+            "label": "Bottleneck Issue trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "bottleneck_issue_volume_column",
+            "label": "Bottleneck Issue volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "bottleneck_issue_distribution_donut",
+            "label": "Bottleneck Issue distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "process_run_trend_line",
+            "label": "Process Run trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "process_run_volume_column",
+            "label": "Process Run volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "process_run_distribution_donut",
+            "label": "Process Run distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Process Management reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "process_management",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "process_management",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "process_management",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "process_management",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "process_management",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Process Management Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Process Management Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Process Definition Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Process Definition Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "process_management_trend_line",
+        "label": "Process Management trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "process_management_volume_column",
+        "label": "Process Management volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "process_management_distribution_donut",
+        "label": "Process Management distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "process_definition_trend_line",
+        "label": "Process Definition trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "process_definition_volume_column",
+        "label": "Process Definition volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "process_definition_distribution_donut",
+        "label": "Process Definition distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "work_instruction_trend_line",
+        "label": "Work Instruction trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "work_instruction_volume_column",
+        "label": "Work Instruction volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "work_instruction_distribution_donut",
+        "label": "Work Instruction distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "bottleneck_issue_trend_line",
+        "label": "Bottleneck Issue trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "bottleneck_issue_volume_column",
+        "label": "Bottleneck Issue volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "bottleneck_issue_distribution_donut",
+        "label": "Bottleneck Issue distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "process_run_trend_line",
+        "label": "Process Run trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "process_run_volume_column",
+        "label": "Process Run volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "process_run_distribution_donut",
+        "label": "Process Run distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "process_definition",
+        "title": "Process Definition",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "work_instruction",
+        "title": "Work Instruction",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "bottleneck_issue",
+        "title": "Bottleneck Issue",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "process_run",
+        "title": "Process Run",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "work_instruction",
+      "process_run",
+      "quality_standard",
+      "process_definition",
+      "inspection_record",
+      "capacity_plan",
+      "improvement_project",
+      "bottleneck_issue"
+    ],
+    "upstream_docs": [
+      "work_instruction",
+      "process_run",
+      "quality_standard",
+      "process_definition",
+      "inspection_record",
+      "capacity_plan",
+      "improvement_project",
+      "bottleneck_issue"
+    ],
+    "downstream_docs": [],
+    "actors": [
+      "process owner",
+      "operator",
+      "improvement lead"
+    ],
+    "downstream_effects": [
+      "supports quality control, improvement, and operational consistency"
+    ],
+    "emits_records": [],
+    "handoff_targets": [
+      "work_instruction",
+      "process_run",
+      "quality_standard",
+      "process_definition",
+      "inspection_record",
+      "capacity_plan",
+      "improvement_project",
+      "bottleneck_issue"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "process_definition",
+        "target_doc": "work_instruction",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_definition",
+        "target_doc": "process_run",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_definition",
+        "target_doc": "quality_standard",
+        "relation": "references"
+      },
+      {
+        "source_doc": "work_instruction",
+        "target_doc": "process_definition",
+        "relation": "references"
+      },
+      {
+        "source_doc": "work_instruction",
+        "target_doc": "inspection_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "bottleneck_issue",
+        "target_doc": "process_run",
+        "relation": "references"
+      },
+      {
+        "source_doc": "bottleneck_issue",
+        "target_doc": "capacity_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "bottleneck_issue",
+        "target_doc": "improvement_project",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_run",
+        "target_doc": "process_definition",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_run",
+        "target_doc": "inspection_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_run",
+        "target_doc": "bottleneck_issue",
+        "relation": "references"
+      },
+      {
+        "source_doc": "process_run",
+        "target_doc": "work_instruction",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "work_instruction",
+          "kind": "doc"
+        },
+        {
+          "id": "process_run",
+          "kind": "doc"
+        },
+        {
+          "id": "quality_standard",
+          "kind": "doc"
+        },
+        {
+          "id": "process_definition",
+          "kind": "doc"
+        },
+        {
+          "id": "inspection_record",
+          "kind": "doc"
+        },
+        {
+          "id": "capacity_plan",
+          "kind": "doc"
+        },
+        {
+          "id": "improvement_project",
+          "kind": "doc"
+        },
+        {
+          "id": "bottleneck_issue",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "process_definition",
+          "target_doc": "work_instruction",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_definition",
+          "target_doc": "process_run",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_definition",
+          "target_doc": "quality_standard",
+          "relation": "references"
+        },
+        {
+          "source_doc": "work_instruction",
+          "target_doc": "process_definition",
+          "relation": "references"
+        },
+        {
+          "source_doc": "work_instruction",
+          "target_doc": "inspection_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "bottleneck_issue",
+          "target_doc": "process_run",
+          "relation": "references"
+        },
+        {
+          "source_doc": "bottleneck_issue",
+          "target_doc": "capacity_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "bottleneck_issue",
+          "target_doc": "improvement_project",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_run",
+          "target_doc": "process_definition",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_run",
+          "target_doc": "inspection_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_run",
+          "target_doc": "bottleneck_issue",
+          "relation": "references"
+        },
+        {
+          "source_doc": "process_run",
+          "target_doc": "work_instruction",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

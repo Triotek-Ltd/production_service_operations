@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "nonconformance_case"
 ARCHETYPE = "workflow_case"
 INITIAL_STATE = 'opened'
 STATES = ['opened', 'contained', 'in_review', 'resolved', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'contain': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'review': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'in_review'}, 'disposition': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'close': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'contain': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'review': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'in_review'}, 'disposition': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': None}, 'close': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['opened', 'contained', 'in_review', 'resolved'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Open a nonconformance case if quality fails.'], 'primary_actions': ['create', 'contain', 'review', 'disposition', 'close'], 'primary_transitions': ['nonconformance_case: opened -> contained -> in_review -> resolved -> closed'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence'], 'action_actors': {'create': ['inspector'], 'review': ['quality lead'], 'close': ['process owner'], 'archive': ['process owner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

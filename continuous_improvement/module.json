@@ -4,5 +4,641 @@
   "app_id": "production_service_operations",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Continuous Improvement KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "continuous_improvement",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Continuous Improvement summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "continuous_improvement",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Continuous Improvement charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "continuous_improvement",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "continuous_improvement_trend_line",
+            "label": "Continuous Improvement trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "continuous_improvement_volume_column",
+            "label": "Continuous Improvement volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "continuous_improvement_distribution_donut",
+            "label": "Continuous Improvement distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "improvement_idea_trend_line",
+            "label": "Improvement Idea trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "improvement_idea_volume_column",
+            "label": "Improvement Idea volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "improvement_idea_distribution_donut",
+            "label": "Improvement Idea distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "improvement_project_trend_line",
+            "label": "Improvement Project trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "improvement_project_volume_column",
+            "label": "Improvement Project volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "improvement_project_distribution_donut",
+            "label": "Improvement Project distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "improvement_result_trend_line",
+            "label": "Improvement Result trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "improvement_result_volume_column",
+            "label": "Improvement Result volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "improvement_result_distribution_donut",
+            "label": "Improvement Result distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "kaizen_event_trend_line",
+            "label": "Kaizen Event trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "kaizen_event_volume_column",
+            "label": "Kaizen Event volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "kaizen_event_distribution_donut",
+            "label": "Kaizen Event distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Continuous Improvement reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "continuous_improvement",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "continuous_improvement",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "continuous_improvement",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "continuous_improvement",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "continuous_improvement",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Continuous Improvement Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Continuous Improvement Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Improvement Idea Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Improvement Idea Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "continuous_improvement_trend_line",
+        "label": "Continuous Improvement trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "continuous_improvement_volume_column",
+        "label": "Continuous Improvement volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "continuous_improvement_distribution_donut",
+        "label": "Continuous Improvement distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "improvement_idea_trend_line",
+        "label": "Improvement Idea trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "improvement_idea_volume_column",
+        "label": "Improvement Idea volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "improvement_idea_distribution_donut",
+        "label": "Improvement Idea distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "improvement_project_trend_line",
+        "label": "Improvement Project trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "improvement_project_volume_column",
+        "label": "Improvement Project volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "improvement_project_distribution_donut",
+        "label": "Improvement Project distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "improvement_result_trend_line",
+        "label": "Improvement Result trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "improvement_result_volume_column",
+        "label": "Improvement Result volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "improvement_result_distribution_donut",
+        "label": "Improvement Result distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "kaizen_event_trend_line",
+        "label": "Kaizen Event trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "kaizen_event_volume_column",
+        "label": "Kaizen Event volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "kaizen_event_distribution_donut",
+        "label": "Kaizen Event distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "improvement_idea",
+        "title": "Improvement Idea",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "improvement_project",
+        "title": "Improvement Project",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "improvement_result",
+        "title": "Improvement Result",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "kaizen_event",
+        "title": "Kaizen Event",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "improvement_project",
+      "kaizen_event",
+      "improvement_result",
+      "improvement_idea",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "upstream_docs": [
+      "improvement_project",
+      "kaizen_event",
+      "improvement_result",
+      "improvement_idea",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "downstream_docs": [],
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ],
+    "emits_records": [],
+    "handoff_targets": [
+      "improvement_project",
+      "kaizen_event",
+      "improvement_result",
+      "improvement_idea",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "improvement_idea",
+        "target_doc": "improvement_project",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_idea",
+        "target_doc": "kaizen_event",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_idea",
+        "target_doc": "improvement_result",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "improvement_idea",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "kaizen_event",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "improvement_result",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "bottleneck_issue",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "corrective_action",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_result",
+        "target_doc": "improvement_idea",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_result",
+        "target_doc": "improvement_project",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_result",
+        "target_doc": "kaizen_event",
+        "relation": "references"
+      },
+      {
+        "source_doc": "kaizen_event",
+        "target_doc": "improvement_project",
+        "relation": "references"
+      },
+      {
+        "source_doc": "kaizen_event",
+        "target_doc": "improvement_result",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "improvement_project",
+          "kind": "doc"
+        },
+        {
+          "id": "kaizen_event",
+          "kind": "doc"
+        },
+        {
+          "id": "improvement_result",
+          "kind": "doc"
+        },
+        {
+          "id": "improvement_idea",
+          "kind": "doc"
+        },
+        {
+          "id": "bottleneck_issue",
+          "kind": "doc"
+        },
+        {
+          "id": "corrective_action",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "improvement_idea",
+          "target_doc": "improvement_project",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_idea",
+          "target_doc": "kaizen_event",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_idea",
+          "target_doc": "improvement_result",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_project",
+          "target_doc": "improvement_idea",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_project",
+          "target_doc": "kaizen_event",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_project",
+          "target_doc": "improvement_result",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_project",
+          "target_doc": "bottleneck_issue",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_project",
+          "target_doc": "corrective_action",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_result",
+          "target_doc": "improvement_idea",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_result",
+          "target_doc": "improvement_project",
+          "relation": "references"
+        },
+        {
+          "source_doc": "improvement_result",
+          "target_doc": "kaizen_event",
+          "relation": "references"
+        },
+        {
+          "source_doc": "kaizen_event",
+          "target_doc": "improvement_project",
+          "relation": "references"
+        },
+        {
+          "source_doc": "kaizen_event",
+          "target_doc": "improvement_result",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

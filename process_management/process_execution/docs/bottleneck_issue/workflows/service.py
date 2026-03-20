@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "bottleneck_issue"
 ARCHETYPE = "workflow_case"
 INITIAL_STATE = 'open'
 STATES = ['open', 'investigating', 'mitigated', 'escalated', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'investigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'mitigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'escalate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'escalated'}, 'close': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'investigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'mitigate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': None}, 'escalate': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'escalated'}, 'close': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['open', 'investigating', 'mitigated', 'escalated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Detect and log bottlenecks or execution issues.', 'Resolve process issues and update instructions if needed.'], 'primary_actions': ['create', 'assign', 'escalate', 'resolve', 'close', 'update'], 'primary_transitions': ['bottleneck_issue: opened -> in_progress -> escalated or resolved', 'bottleneck_issue: resolved -> closed'], 'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'action_actors': {'create': ['process owner'], 'assign': ['process owner'], 'close': ['process owner'], 'archive': ['process owner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

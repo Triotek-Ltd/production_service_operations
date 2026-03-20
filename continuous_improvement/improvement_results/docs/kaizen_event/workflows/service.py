@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "kaizen_event"
 ARCHETYPE = "event"
 INITIAL_STATE = 'planned'
 STATES = ['planned', 'active', 'completed', 'archived']
 TERMINAL_STATES = ['archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'schedule': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'run': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'schedule': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'run': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['planned', 'active', 'completed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Execute kaizen or focused improvement events.'], 'primary_actions': ['create', 'run', 'close'], 'primary_transitions': ['kaizen_event: planned -> active -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'archive': ['improvement lead']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

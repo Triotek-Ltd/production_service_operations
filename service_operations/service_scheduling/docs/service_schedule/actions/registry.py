@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 
 DOC_ID = "service_schedule"
 ALLOWED_ACTIONS = ['create', 'assign', 'dispatch', 'complete', 'cancel', 'archive']
-ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'dispatch': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'cancel': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'dispatch': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'cancel': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'assigned', 'active', 'completed', 'cancelled'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 

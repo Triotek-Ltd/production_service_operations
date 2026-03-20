@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "quality_standard"
 ARCHETYPE = "configuration"
 INITIAL_STATE = 'draft'
 STATES = ['draft', 'approved', 'active', 'archived']
 TERMINAL_STATES = ['archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'update': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'approved'}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'update': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': None}, 'approve': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'approved'}, 'archive': {'allowed_in_states': ['draft', 'approved', 'active'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'inspect inputs and outputs, capture quality results, contain nonconformance, and verify corrective action', 'actors': ['inspector', 'quality lead', 'process owner', 'corrective-action owner'], 'start_condition': 'material, process output, or service output requires inspection', 'ordered_steps': ['Define or reference the applicable quality standard.'], 'primary_actions': ['review', 'approve'], 'primary_transitions': ['quality_standard: draft -> approved -> active'], 'downstream_effects': ['feeds process improvement, supplier review, service recovery, and audit evidence'], 'action_actors': {'create': ['inspector'], 'update': ['inspector'], 'review': ['quality lead'], 'approve': ['quality lead'], 'archive': ['process owner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

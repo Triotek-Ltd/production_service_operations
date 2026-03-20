@@ -30,6 +30,18 @@
       "fields": {
         "workflow_state": "closed"
       }
+    },
+    {
+      "type": "create_record",
+      "target_doc": "nonconformance_case",
+      "values": {
+        "title": {
+          "$template": "Nonconformance Case for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "NONCONFORMANCE_CASE-{reference_no|id}"
+        }
+      }
     }
   ],
   "archive": [

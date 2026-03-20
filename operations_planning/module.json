@@ -4,5 +4,712 @@
   "app_id": "production_service_operations",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Operations Planning KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "operations_planning",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Operations Planning summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "operations_planning",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Operations Planning charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "operations_planning",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "operations_planning_trend_line",
+            "label": "Operations Planning trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "operations_planning_volume_column",
+            "label": "Operations Planning volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "operations_planning_distribution_donut",
+            "label": "Operations Planning distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "capacity_plan_trend_line",
+            "label": "Capacity Plan trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "capacity_plan_volume_column",
+            "label": "Capacity Plan volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "capacity_plan_distribution_donut",
+            "label": "Capacity Plan distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "demand_plan_trend_line",
+            "label": "Demand Plan trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "demand_plan_volume_column",
+            "label": "Demand Plan volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "demand_plan_distribution_donut",
+            "label": "Demand Plan distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "production_plan_trend_line",
+            "label": "Production Plan trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "production_plan_volume_column",
+            "label": "Production Plan volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "production_plan_distribution_donut",
+            "label": "Production Plan distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "work_schedule_trend_line",
+            "label": "Work Schedule trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "work_schedule_volume_column",
+            "label": "Work Schedule volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "work_schedule_distribution_donut",
+            "label": "Work Schedule distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Operations Planning reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "operations_planning",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "operations_planning",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "operations_planning",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "operations_planning",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "operations_planning",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Operations Planning Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Operations Planning Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Capacity Plan Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Capacity Plan Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "operations_planning_trend_line",
+        "label": "Operations Planning trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "operations_planning_volume_column",
+        "label": "Operations Planning volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "operations_planning_distribution_donut",
+        "label": "Operations Planning distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "capacity_plan_trend_line",
+        "label": "Capacity Plan trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "capacity_plan_volume_column",
+        "label": "Capacity Plan volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "capacity_plan_distribution_donut",
+        "label": "Capacity Plan distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "demand_plan_trend_line",
+        "label": "Demand Plan trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "demand_plan_volume_column",
+        "label": "Demand Plan volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "demand_plan_distribution_donut",
+        "label": "Demand Plan distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "production_plan_trend_line",
+        "label": "Production Plan trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "production_plan_volume_column",
+        "label": "Production Plan volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "production_plan_distribution_donut",
+        "label": "Production Plan distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "work_schedule_trend_line",
+        "label": "Work Schedule trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "work_schedule_volume_column",
+        "label": "Work Schedule volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "work_schedule_distribution_donut",
+        "label": "Work Schedule distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "capacity_plan",
+        "title": "Capacity Plan",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "demand_plan",
+        "title": "Demand Plan",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "production_plan",
+        "title": "Production Plan",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "work_schedule",
+        "title": "Work Schedule",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "production_plan",
+      "work_schedule",
+      "sales_forecast",
+      "forecast_output",
+      "capacity_plan",
+      "demand_plan",
+      "process_run",
+      "service_order",
+      "service_schedule"
+    ],
+    "upstream_docs": [
+      "production_plan",
+      "work_schedule",
+      "sales_forecast",
+      "forecast_output",
+      "capacity_plan",
+      "demand_plan",
+      "process_run",
+      "service_order",
+      "service_schedule"
+    ],
+    "downstream_docs": [
+      "production_plan",
+      "capacity_plan"
+    ],
+    "actors": [
+      "planner",
+      "operations lead",
+      "scheduler"
+    ],
+    "downstream_effects": [
+      "feeds process execution, service scheduling, and procurement planning"
+    ],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "production_plan",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "capacity_plan",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "production_plan",
+      "work_schedule",
+      "sales_forecast",
+      "forecast_output",
+      "capacity_plan",
+      "demand_plan",
+      "process_run",
+      "service_order",
+      "service_schedule"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "capacity_plan",
+        "target_doc": "production_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "capacity_plan",
+        "target_doc": "work_schedule",
+        "relation": "references"
+      },
+      {
+        "source_doc": "capacity_plan",
+        "target_doc": "production_plan",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "demand_plan",
+        "target_doc": "production_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "demand_plan",
+        "target_doc": "sales_forecast",
+        "relation": "references"
+      },
+      {
+        "source_doc": "demand_plan",
+        "target_doc": "forecast_output",
+        "relation": "references"
+      },
+      {
+        "source_doc": "demand_plan",
+        "target_doc": "production_plan",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "capacity_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "work_schedule",
+        "relation": "references"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "demand_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "process_run",
+        "relation": "references"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "service_order",
+        "relation": "references"
+      },
+      {
+        "source_doc": "production_plan",
+        "target_doc": "capacity_plan",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "work_schedule",
+        "target_doc": "production_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "work_schedule",
+        "target_doc": "capacity_plan",
+        "relation": "references"
+      },
+      {
+        "source_doc": "work_schedule",
+        "target_doc": "service_schedule",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "production_plan",
+          "kind": "doc"
+        },
+        {
+          "id": "work_schedule",
+          "kind": "doc"
+        },
+        {
+          "id": "sales_forecast",
+          "kind": "doc"
+        },
+        {
+          "id": "forecast_output",
+          "kind": "doc"
+        },
+        {
+          "id": "capacity_plan",
+          "kind": "doc"
+        },
+        {
+          "id": "demand_plan",
+          "kind": "doc"
+        },
+        {
+          "id": "process_run",
+          "kind": "doc"
+        },
+        {
+          "id": "service_order",
+          "kind": "doc"
+        },
+        {
+          "id": "service_schedule",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "capacity_plan",
+          "target_doc": "production_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "capacity_plan",
+          "target_doc": "work_schedule",
+          "relation": "references"
+        },
+        {
+          "source_doc": "capacity_plan",
+          "target_doc": "production_plan",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "demand_plan",
+          "target_doc": "production_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "demand_plan",
+          "target_doc": "sales_forecast",
+          "relation": "references"
+        },
+        {
+          "source_doc": "demand_plan",
+          "target_doc": "forecast_output",
+          "relation": "references"
+        },
+        {
+          "source_doc": "demand_plan",
+          "target_doc": "production_plan",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "capacity_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "work_schedule",
+          "relation": "references"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "demand_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "process_run",
+          "relation": "references"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "service_order",
+          "relation": "references"
+        },
+        {
+          "source_doc": "production_plan",
+          "target_doc": "capacity_plan",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "work_schedule",
+          "target_doc": "production_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "work_schedule",
+          "target_doc": "capacity_plan",
+          "relation": "references"
+        },
+        {
+          "source_doc": "work_schedule",
+          "target_doc": "service_schedule",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

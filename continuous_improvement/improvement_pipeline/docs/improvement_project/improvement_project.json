@@ -15,6 +15,265 @@
   },
   "doc_key": "improvement_project",
   "doc_title": "Improvement Project",
+  "ui": {
+    "icon_key": "checklist",
+    "accent": "#2d6a4f",
+    "logo_image": null,
+    "cover_image": null,
+    "preferred_views": [
+      "list",
+      "table",
+      "detail",
+      "report"
+    ],
+    "default_density": "comfortable"
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "doc",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "records",
+      "flatten_submodules_in_ui": false,
+      "views": [
+        "list",
+        "table",
+        "detail",
+        "report"
+      ]
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Improvement Project KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "doc",
+          "entity_id": "improvement_project",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Improvement Project summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "doc",
+          "entity_id": "improvement_project",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Improvement Project charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "doc",
+          "entity_id": "improvement_project",
+          "metric_family": "trend"
+        }
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Improvement Project reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "doc",
+          "entity_id": "improvement_project",
+          "metric_family": "reporting"
+        }
+      },
+      {
+        "id": "records",
+        "type": "record_table",
+        "title": "Improvement Project records",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "doc",
+          "entity_id": "improvement_project",
+          "metric_family": "records"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "doc",
+        "entity_id": "improvement_project",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "doc",
+        "entity_id": "improvement_project",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "doc",
+        "entity_id": "improvement_project",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "doc",
+        "entity_id": "improvement_project",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Improvement Project Overview",
+        "report_type": "dashboard_summary",
+        "surface": "doc"
+      },
+      {
+        "id": "trend_report",
+        "label": "Improvement Project Trends",
+        "report_type": "trend_analysis",
+        "surface": "doc"
+      },
+      {
+        "id": "summary_report",
+        "label": "Improvement Project Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Improvement Project Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "supports_outputs": true,
+    "supports_print_formats": true,
+    "default_views": [
+      "summary",
+      "trend",
+      "report_table"
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "improvement_project_trend_line",
+        "label": "Improvement Project trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "improvement_project_volume_column",
+        "label": "Improvement Project volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "improvement_project_distribution_donut",
+        "label": "Improvement Project distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "improvement_idea",
+      "kaizen_event",
+      "improvement_result",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "upstream_docs": [
+      "improvement_idea",
+      "kaizen_event",
+      "improvement_result",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "downstream_docs": [],
+    "borrowed_fields": [
+      "expected benefit from improvement_idea",
+      "issue context from bottleneck or quality cases"
+    ],
+    "emits_records": [],
+    "downstream_effects": [
+      "feeds planning, quality, and management performance improvement"
+    ],
+    "actors": [
+      "improvement lead",
+      "sponsor",
+      "team participants"
+    ],
+    "handoff_targets": [
+      "improvement_idea",
+      "kaizen_event",
+      "improvement_result",
+      "bottleneck_issue",
+      "corrective_action"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "improvement_idea",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "kaizen_event",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "improvement_result",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "bottleneck_issue",
+        "relation": "references"
+      },
+      {
+        "source_doc": "improvement_project",
+        "target_doc": "corrective_action",
+        "relation": "references"
+      }
+    ]
+  },
   "allowed_actions": [
     "create",
     "assign",
@@ -243,14 +502,14 @@
       {
         "field_id": "owner",
         "label": "Owner",
-        "type": "Data",
+        "type": "Link",
         "required": false,
         "read_only": false,
         "default": null,
         "unique": false,
         "options": null,
         "purpose": "actor_reference",
-        "linked_doc": null,
+        "linked_doc": "employee_record",
         "depends_on": null,
         "mandatory_depends_on": null,
         "read_only_depends_on": null,
@@ -382,7 +641,8 @@
           "list_visible": false,
           "filterable": false,
           "sortable": false
-        }
+        },
+        "relation_kind": "explicit"
       },
       {
         "field_id": "related_kaizen_event",
@@ -406,7 +666,8 @@
           "list_visible": false,
           "filterable": false,
           "sortable": false
-        }
+        },
+        "relation_kind": "explicit"
       },
       {
         "field_id": "related_improvement_result",
@@ -430,7 +691,8 @@
           "list_visible": false,
           "filterable": false,
           "sortable": false
-        }
+        },
+        "relation_kind": "explicit"
       },
       {
         "field_id": "related_bottleneck_issue",
@@ -454,7 +716,8 @@
           "list_visible": false,
           "filterable": false,
           "sortable": false
-        }
+        },
+        "relation_kind": "explicit"
       },
       {
         "field_id": "related_corrective_action",
@@ -478,7 +741,8 @@
           "list_visible": false,
           "filterable": false,
           "sortable": false
-        }
+        },
+        "relation_kind": "explicit"
       }
     ],
     "title_field": "title",
@@ -592,7 +856,9 @@
           "validate",
           "close",
           "archive"
-        ]
+        ],
+        "scope": "system",
+        "ownership": "platform"
       },
       {
         "role_id": "improvement lead",
@@ -600,26 +866,33 @@
           "view",
           "list",
           "create",
+          "update",
           "assign",
           "activate",
           "track",
           "close",
           "archive"
-        ]
+        ],
+        "scope": "document",
+        "ownership": "functional"
       },
       {
         "role_id": "sponsor",
         "actions": [
           "view",
           "list"
-        ]
+        ],
+        "scope": "document",
+        "ownership": "functional"
       },
       {
         "role_id": "team participants",
         "actions": [
           "view",
           "list"
-        ]
+        ],
+        "scope": "document",
+        "ownership": "functional"
       }
     ],
     "transaction_behavior": {
@@ -677,7 +950,108 @@
         "modified"
       ],
       "default_filters": [],
-      "quick_entry": false
+      "quick_entry": false,
+      "form_layout": {
+        "version": 1,
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "Overview",
+            "sections": [
+              {
+                "id": "identity",
+                "label": "Identity",
+                "columns": [
+                  {
+                    "id": "identity_column_1",
+                    "label": "",
+                    "width": 6,
+                    "fieldIds": [
+                      "title"
+                    ]
+                  },
+                  {
+                    "id": "identity_column_2",
+                    "label": "",
+                    "width": 6,
+                    "fieldIds": [
+                      "reference_no"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "status",
+                "label": "Workflow",
+                "columns": [
+                  {
+                    "id": "status_column_1",
+                    "label": "",
+                    "width": 12,
+                    "fieldIds": [
+                      "workflow_state"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "details",
+            "label": "Details",
+            "sections": [
+              {
+                "id": "content",
+                "label": "Details",
+                "columns": [
+                  {
+                    "id": "content_column_1",
+                    "label": "",
+                    "width": 4,
+                    "fieldIds": [
+                      "project_code",
+                      "target_process",
+                      "project_state"
+                    ]
+                  },
+                  {
+                    "id": "content_column_2",
+                    "label": "",
+                    "width": 4,
+                    "fieldIds": [
+                      "source_idea",
+                      "target_metric"
+                    ]
+                  },
+                  {
+                    "id": "content_column_3",
+                    "label": "",
+                    "width": 4,
+                    "fieldIds": [
+                      "owner",
+                      "start_end_dates"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "content_details",
+                "label": "Description",
+                "columns": [
+                  {
+                    "id": "content_details_column_1",
+                    "label": "",
+                    "width": 12,
+                    "fieldIds": [
+                      "description"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "related_docs": [
       {
@@ -766,7 +1140,11 @@
       "show_activity_log": true,
       "show_comments": true,
       "show_assignments": true,
-      "show_related_docs": true
+      "show_related_docs": true,
+      "show_kpis": true,
+      "show_summaries": true,
+      "show_charts": true,
+      "show_reports": true
     },
     "integration": {
       "external_refs": [],
@@ -820,6 +1198,17 @@
         }
       },
       "action_side_effects_file": "side_effects.json"
+    },
+    "dashboard": {
+      "metric_blocks": [
+        "kpis",
+        "summaries",
+        "charts",
+        "reports",
+        "records"
+      ],
+      "default_view": "list",
+      "reporting_surface": "doc"
     }
   },
   "classification": {
@@ -873,8 +1262,14 @@
       }
     },
     "report_boundary_classification": "workflow/support doc",
-    "validation_status": "ready",
-    "validation_warnings": []
+    "validation_status": "warning",
+    "validation_warnings": [
+      "helper_relation_field:related_improvement_idea",
+      "helper_relation_field:related_kaizen_event",
+      "helper_relation_field:related_improvement_result",
+      "helper_relation_field:related_bottleneck_issue",
+      "helper_relation_field:related_corrective_action"
+    ]
   },
   "business_logic": {
     "seeded": true,
@@ -922,6 +1317,15 @@
     "api_base_path": "/apis/production_service_operations/continuous_improvement/improvement_pipeline/improvement_project/",
     "status_field": "workflow_state",
     "initial_state": "planned",
+    "actions": [
+      "create",
+      "assign",
+      "activate",
+      "track",
+      "validate",
+      "close",
+      "archive"
+    ],
     "required_fields": [
       "title",
       "workflow_state"
@@ -955,6 +1359,58 @@
     ],
     "downstream_effects": [
       "feeds planning, quality, and management performance improvement"
+    ],
+    "role_action_matrix": [
+      {
+        "role_id": "System Manager",
+        "actions": [
+          "view",
+          "list",
+          "create",
+          "assign",
+          "activate",
+          "track",
+          "validate",
+          "close",
+          "archive"
+        ],
+        "scope": "system",
+        "ownership": "platform"
+      },
+      {
+        "role_id": "improvement lead",
+        "actions": [
+          "view",
+          "list",
+          "create",
+          "update",
+          "assign",
+          "activate",
+          "track",
+          "close",
+          "archive"
+        ],
+        "scope": "document",
+        "ownership": "functional"
+      },
+      {
+        "role_id": "sponsor",
+        "actions": [
+          "view",
+          "list"
+        ],
+        "scope": "document",
+        "ownership": "functional"
+      },
+      {
+        "role_id": "team participants",
+        "actions": [
+          "view",
+          "list"
+        ],
+        "scope": "document",
+        "ownership": "functional"
+      }
     ],
     "action_side_effects_file": "side_effects.json"
   },

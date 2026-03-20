@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "process_run"
 ARCHETYPE = "transaction"
 INITIAL_STATE = 'planned'
 STATES = ['planned', 'running', 'completed', 'failed', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'start': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'pause': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'fail': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'start': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'pause': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'fail': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['planned', 'running', 'completed', 'failed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'define repeatable operational processes, run them consistently, and remove execution bottlenecks', 'actors': ['process owner', 'operator', 'improvement lead'], 'start_condition': 'a managed operational process is defined or executed', 'ordered_steps': ['Execute the process run.'], 'primary_actions': ['create', 'start', 'complete'], 'primary_transitions': ['process_run: draft -> in_progress -> completed'], 'downstream_effects': ['supports quality control, improvement, and operational consistency'], 'action_actors': {'create': ['process owner'], 'pause': ['process owner'], 'close': ['process owner'], 'archive': ['process owner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

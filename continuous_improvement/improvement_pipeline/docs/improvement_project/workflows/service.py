@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "improvement_project"
 ARCHETYPE = "workflow_case"
 INITIAL_STATE = 'planned'
 STATES = ['planned', 'active', 'validated', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'activate': {'allowed_in_states': ['planned'], 'transitions_to': 'active'}, 'track': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'validate': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'close': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'activate': {'allowed_in_states': ['planned'], 'transitions_to': 'active'}, 'track': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'validate': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': None}, 'close': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['planned', 'active', 'validated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Launch the improvement project.'], 'primary_actions': ['create', 'assign', 'start'], 'primary_transitions': ['improvement_project: opened -> assigned -> in_progress'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'assign': ['improvement lead'], 'activate': ['improvement lead'], 'track': ['improvement lead'], 'close': ['improvement lead'], 'archive': ['improvement lead']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

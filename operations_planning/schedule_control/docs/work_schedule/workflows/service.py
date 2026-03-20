@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "work_schedule"
 ARCHETYPE = "transaction"
 INITIAL_STATE = 'draft'
 STATES = ['draft', 'published', 'in_progress', 'completed', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'publish': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'published'}, 'start': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'publish': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'published'}, 'start': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'complete': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['draft', 'published', 'in_progress', 'completed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'translate demand and forecast inputs into executable operational plans and schedules', 'actors': ['planner', 'operations lead', 'scheduler'], 'start_condition': 'forecast or demand inputs require operational planning', 'ordered_steps': ['Publish the executable work schedule.'], 'primary_actions': ['create', 'approve', 'publish'], 'primary_transitions': ['work_schedule: draft -> approved -> active'], 'downstream_effects': ['feeds process execution, service scheduling, and procurement planning'], 'action_actors': {'create': ['planner'], 'publish': ['planner'], 'close': ['planner'], 'archive': ['planner']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

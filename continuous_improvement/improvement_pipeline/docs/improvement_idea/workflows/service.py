@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "improvement_idea"
 ARCHETYPE = "workflow_case"
 INITIAL_STATE = 'submitted'
 STATES = ['submitted', 'reviewed', 'approved', 'rejected', 'closed', 'archived']
 TERMINAL_STATES = ['closed', 'archived']
-ACTION_RULES = {'create': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': None}, 'review': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'reviewed'}, 'approve': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'approved'}, 'reject': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'rejected'}, 'close': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'create': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': None}, 'review': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'reviewed'}, 'approve': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'approved'}, 'reject': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'rejected'}, 'close': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['submitted', 'reviewed', 'approved', 'rejected'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Capture and review the improvement idea.'], 'primary_actions': ['create', 'review', 'approve', 'reject'], 'primary_transitions': ['improvement_idea: draft -> in_review -> approved or rejected'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'create': ['improvement lead'], 'review': ['sponsor'], 'approve': ['sponsor'], 'reject': ['sponsor'], 'close': ['improvement lead'], 'archive': ['improvement lead']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

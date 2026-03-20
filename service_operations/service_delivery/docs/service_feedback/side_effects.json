@@ -1,9 +1,29 @@
 {
+  "review": [
+    {
+      "type": "update_current",
+      "fields": {
+        "workflow_state": "reviewed"
+      }
+    }
+  ],
   "close": [
     {
       "type": "update_current",
       "fields": {
         "workflow_state": "closed"
+      }
+    },
+    {
+      "type": "create_record",
+      "target_doc": "service_case",
+      "values": {
+        "title": {
+          "$template": "Service Case for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "SERVICE_CASE-{reference_no|id}"
+        }
       }
     }
   ],

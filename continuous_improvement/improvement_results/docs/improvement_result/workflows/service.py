@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 
 DOC_ID = "improvement_result"
 ARCHETYPE = "ledger"
 INITIAL_STATE = 'draft'
 STATES = ['draft', 'validated', 'archived']
 TERMINAL_STATES = ['archived']
-ACTION_RULES = {'record': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'validate': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': 'archived'}}
+ACTION_RULES: dict[str, dict[str, Any]] = {'record': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'review': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'validate': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'validated'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
 WORKFLOW_HINTS = {'business_objective': 'capture improvement ideas, run improvement initiatives, and verify the realized benefit', 'actors': ['improvement lead', 'sponsor', 'team participants'], 'start_condition': 'an operational gap or improvement idea is identified', 'ordered_steps': ['Validate and publish the improvement result.'], 'primary_actions': ['record', 'verify', 'publish', 'close'], 'primary_transitions': ['improvement_result: draft -> verified -> published -> closed'], 'downstream_effects': ['feeds planning, quality, and management performance improvement'], 'action_actors': {'record': ['improvement lead'], 'review': ['sponsor'], 'archive': ['improvement lead']}}
@@ -29,7 +31,7 @@ class WorkflowService:
 
     def next_state_for(self, action_id: str) -> str | None:
         rule = ACTION_RULES.get(action_id, {})
-        return rule.get("transitions_to")
+        return cast(str | None, rule.get("transitions_to"))
 
     def apply_action(self, action_id: str, state: str | None) -> dict:
         if not self.is_action_allowed(action_id, state):

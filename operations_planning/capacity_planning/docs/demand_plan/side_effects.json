@@ -21,6 +21,28 @@
       "fields": {
         "workflow_state": "approved"
       }
+    },
+    {
+      "type": "create_record",
+      "target_doc": "production_plan",
+      "values": {
+        "title": {
+          "$template": "Production Plan for {title|reference_no|id}"
+        },
+        "reference_no": {
+          "$template": "PRODUCTION_PLAN-{reference_no|id}"
+        },
+        "source_reference": {
+          "$from": [
+            "reference_no",
+            "id"
+          ]
+        },
+        "source_doc_id": {
+          "$template": "{id}"
+        },
+        "approval_status": "approved"
+      }
     }
   ],
   "archive": [
